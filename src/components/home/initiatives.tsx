@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { Container } from "@/components/ui/layout";
@@ -44,25 +44,19 @@ export function InitiativesSection({ locale, items }: { locale: Locale; items?: 
             <Link
               key={item.slug}
               href={localePath(locale, `/initiatives/${item.slug}`)}
-              className="group flex flex-col justify-between rounded-[2px] border border-line bg-white p-5 transition-all hover:border-forest hover:shadow-xs"
+              className="group flex flex-col rounded-[2px] border border-line bg-white p-5 transition-all hover:border-forest hover:shadow-xs"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant={statusVariant[item.status]} className="text-[11px] normal-case tracking-normal">
-                    {dict.status[item.status]}
-                  </Badge>
-                  <span className="flex items-center gap-1 text-[11.5px] text-muted">
-                    <MapPin className="h-3 w-3" />
-                    {item.location[locale]}
-                  </span>
-                </div>
-                <h3 className="bn-heading mt-3 text-[17px] leading-snug text-charcoal group-hover:text-forest">
-                  {item.title[locale]}
-                </h3>
+              <div className="flex items-center justify-between gap-2">
+                <Badge variant={statusVariant[item.status]} className="text-[11px] normal-case tracking-normal">
+                  {dict.status[item.status]}
+                </Badge>
+                <span className="text-[11.5px] text-muted">
+                  {item.location[locale]}
+                </span>
               </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-forest group-hover:underline">
-                {bn ? "বিস্তারিত দেখুন" : "View details"} →
-              </span>
+              <h3 className="bn-heading mt-3 text-[17px] leading-snug text-charcoal group-hover:text-forest">
+                {item.title[locale]}
+              </h3>
             </Link>
           ))}
         </div>

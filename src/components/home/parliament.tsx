@@ -1,18 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mic, HelpCircle, FileText, Users, BadgeCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { formatDateShort } from "@/lib/format";
 import { parliamentActivities } from "@/content/parliament";
 import type { ParliamentActivity, ParliamentCategory } from "@/types/content";
-
-const categoryIcon: Record<ParliamentCategory, typeof Mic> = {
-  speech: Mic,
-  question: HelpCircle,
-  bill: FileText,
-  committee: Users,
-  responsibility: BadgeCheck,
-};
 
 const categoryLabel = (category: ParliamentCategory, bn: boolean) => {
   const map: Record<ParliamentCategory, [string, string]> = {
@@ -49,37 +41,29 @@ export function ParliamentSection({ locale, items }: { locale: Locale; items?: P
         </div>
 
         <ul className="mt-4 divide-y divide-white/10">
-          {displayItems.map((item) => {
-            const Icon = categoryIcon[item.category];
-            return (
-              <li key={item.slug}>
-                <Link
-                  href={localePath(locale, `/parliament/${item.slug}`)}
-                  className="group flex flex-col justify-between gap-3 py-4 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-center"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-white/5 text-gold">
-                      <Icon aria-hidden="true" className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <span className="bn-heading block text-[15.5px] leading-snug text-white group-hover:text-gold">
-                        {item.title[locale]}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 self-end sm:self-center">
-                    <span className="text-[11px] font-semibold text-[#8fa389]">
-                      {categoryLabel(item.category, bn)} · {formatDateShort(item.date, locale)}
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 text-[#8fa389] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
-                    />
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
+          {displayItems.map((item) => (
+            <li key={item.slug}>
+              <Link
+                href={localePath(locale, `/parliament/${item.slug}`)}
+                className="group flex flex-col justify-between gap-3 py-4 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-center"
+              >
+                <div>
+                  <span className="bn-heading block text-[15.5px] leading-snug text-white group-hover:text-gold">
+                    {item.title[locale]}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 self-end sm:self-center">
+                  <span className="text-[11px] font-semibold text-[#8fa389]">
+                    {categoryLabel(item.category, bn)} · {formatDateShort(item.date, locale)}
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[#8fa389] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                  />
+                </div>
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
