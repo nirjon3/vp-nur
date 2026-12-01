@@ -1,31 +1,10 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Waves,
-  Route,
-  HeartPulse,
-  GraduationCap,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { constituency } from "@/content/constituency";
 import { Container } from "@/components/ui/layout";
 import { ConstituencyAreaMap } from "@/components/shared/constituency-area-map";
-
-const priorityIcons: Record<string, typeof Waves> = {
-  embankment: Waves,
-  roads: Route,
-  health: HeartPulse,
-  education: GraduationCap,
-};
-
-const priorityTags: Record<string, { bn: string; en: string }> = {
-  embankment: { bn: "উপকূলীয় সুরক্ষা", en: "Coastal Defense" },
-  roads: { bn: "গ্রামীণ অবকাঠামো", en: "Rural Infrastructure" },
-  health: { bn: "জনস্বাস্থ্য সেবা", en: "Healthcare" },
-  education: { bn: "শিক্ষা ও প্রশিক্ষণ", en: "Education" },
-};
 
 /** Constituency overview: interactive map + structured priority cards. */
 export function ConstituencySection({ locale }: { locale: Locale }) {
@@ -63,36 +42,19 @@ export function ConstituencySection({ locale }: { locale: Locale }) {
                 {bn ? "মূল উন্নয়ন অগ্রাধিকারসমূহ" : "Core Development Priorities"}
               </h3>
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {constituency.priorities.map((p) => {
-                  const Icon = priorityIcons[p.id] ?? Waves;
-                  const tag = priorityTags[p.id] ?? {
-                    bn: "উন্নয়ন",
-                    en: "Development",
-                  };
-                  return (
-                    <div
-                      key={p.id}
-                      className="group flex flex-col justify-between rounded-[2px] border border-line bg-white p-4 shadow-2xs transition-all hover:border-forest/40 hover:shadow-xs"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-forest/5 text-forest group-hover:bg-forest group-hover:text-white transition-colors">
-                            <Icon className="h-4.5 w-4.5" />
-                          </span>
-                          <span className="rounded-[2px] bg-gold/10 px-2 py-0.5 text-[10.5px] font-semibold text-gold-deep">
-                            {tag[locale]}
-                          </span>
-                        </div>
-                        <h4 className="bn-heading mt-3 text-[15px] font-bold leading-snug text-charcoal">
-                          {p.title[locale]}
-                        </h4>
-                      </div>
-                      <p className="bn mt-2 text-[12.5px] leading-relaxed text-muted line-clamp-2">
-                        {p.body[locale]}
-                      </p>
-                    </div>
-                  );
-                })}
+                {constituency.priorities.map((p) => (
+                  <div
+                    key={p.id}
+                    className="group flex flex-col justify-between rounded-[2px] border border-line bg-white p-4 shadow-2xs transition-all hover:border-forest/40 hover:shadow-xs"
+                  >
+                    <h4 className="bn-heading text-[15px] font-bold leading-snug text-charcoal">
+                      {p.title[locale]}
+                    </h4>
+                    <p className="bn mt-2 text-[12.5px] leading-relaxed text-muted line-clamp-2">
+                      {p.body[locale]}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
