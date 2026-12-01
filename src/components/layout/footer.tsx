@@ -165,8 +165,8 @@ export function Footer({ locale }: { locale: Locale }) {
               className="hover:text-white"
             >
               {dict.footer.ownership}{" "}
-              <span className="font-semibold text-gold underline decoration-gold/50 underline-offset-4">
-                Abdul Ahad
+              <span className="font-semibold text-gold transition-colors hover:text-white">
+                {locale === "bn" ? "আবদুল আহাদ" : "Abdul Ahad"}
               </span>
             </a>
           </div>
