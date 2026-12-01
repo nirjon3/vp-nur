@@ -56,7 +56,7 @@ export function VideoSpeeches({
     if (total <= 1 || isPaused || activeVideo) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
-    }, 3500);
+    }, 2500);
     return () => clearInterval(timer);
   }, [total, isPaused, activeVideo]);
 
