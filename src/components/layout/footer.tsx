@@ -142,12 +142,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         {/* Bottom bar */}
-        <p className="mt-8 border-t border-white/10 pt-5 text-[11px] leading-5 text-[#8f9a89]">
-          {locale === "bn"
-            ? "আলোকচিত্র ও ভিডিওর উৎস প্রতিটি মিডিয়া পৃষ্ঠায় উল্লেখিত; Wikimedia Commons-এর লাইসেন্সপ্রযোজ্য ফাইলগুলো সেখানেই দেখা যায়।"
-            : "Sources for photographs and videos are listed on each media page; license-applicable Wikimedia Commons files are attributed there."}
-        </p>
-        <div className="mt-3 flex flex-col gap-3 text-[12px] text-[#a9b3a4] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-[12px] text-[#a9b3a4] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {dict.site.name} — {dict.footer.rights}
           </p>
