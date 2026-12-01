@@ -5,29 +5,16 @@ import Image from "next/image";
 import {
   X,
   Camera,
-  Video,
-  MessagesSquare,
-  Mic,
-  CalendarClock,
   Play,
   Pause,
   ExternalLink,
   ChevronLeft,
   ChevronRight,
-  Images,
 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDateShort } from "@/lib/format";
 import type { MediaItem, MediaKind } from "@/types/content";
-
-const kindIcon = {
-  photo: Camera,
-  video: Video,
-  interview: MessagesSquare,
-  speech: Mic,
-  event: CalendarClock,
-} as const;
 
 const kinds: (MediaKind | "all")[] = ["all", "photo", "video", "interview", "speech", "event"];
 
@@ -39,7 +26,6 @@ interface MediaCardItemProps {
 }
 
 function MediaCardItem({ item, locale, bn, onOpen }: MediaCardItemProps) {
-  const Icon = kindIcon[item.kind];
   const itemImages = item.images && item.images.length > 0 ? item.images : (item.imageUrl ? [item.imageUrl] : []);
   const photoCount = itemImages.length;
   const isAlbum = photoCount > 1;
@@ -88,20 +74,14 @@ function MediaCardItem({ item, locale, bn, onOpen }: MediaCardItemProps) {
         </>
       ) : null}
 
-      <span className="relative z-10 flex items-center justify-between">
-        <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-forest-ink/80 text-gold shadow-xs backdrop-blur-xs">
-          <Icon aria-hidden="true" className="h-4 w-4" />
-        </span>
+      <span className="relative z-10 flex items-center justify-end">
         {item.youtubeId ? (
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/90 text-forest-ink shadow-sm transition-transform group-hover:scale-110">
             <Play aria-hidden="true" className="h-4 w-4 fill-forest-ink" />
           </span>
         ) : isAlbum ? (
-          <span className="flex items-center gap-1 rounded-[2px] bg-forest-ink/85 px-2 py-0.5 text-[11px] font-bold text-gold shadow-xs backdrop-blur-xs">
-            <Images aria-hidden="true" className="h-3.5 w-3.5" />
-            <span>
-              {isHovered ? `${hoverIndex + 1}/${photoCount}` : `${photoCount} ${bn ? "ছবি" : "Photos"}`}
-            </span>
+          <span className="rounded-[2px] bg-forest-ink/85 px-2 py-0.5 text-[11px] font-bold text-gold shadow-xs backdrop-blur-xs">
+            {isHovered ? `${hoverIndex + 1}/${photoCount}` : `${photoCount} ${bn ? "ছবি" : "Photos"}`}
           </span>
         ) : null}
       </span>
