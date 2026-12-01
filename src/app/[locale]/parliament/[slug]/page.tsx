@@ -89,6 +89,17 @@ export default async function ParliamentDetailPage({
                 {item.session[locale]}
               </p>
             ) : null}
+            {item.youtubeId ? (
+              <div className="mt-8 aspect-video w-full overflow-hidden rounded-lg border border-line bg-black shadow-sm">
+                <iframe
+                  src={`https://www.youtube.com/embed/${item.youtubeId}?rel=0`}
+                  title={item.title[locale]}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            ) : null}
             <div className="bn prose-measure mt-8 space-y-5 text-[16.5px] leading-8 text-body">
               {item.body.map((paragraph, i) => (
                 <p key={i}>{paragraph[locale]}</p>

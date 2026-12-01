@@ -5,6 +5,24 @@ import type { Speech } from "@/types/content";
  */
 export const speeches: Speech[] = [
   {
+    id: "parliament-qa-training-skills-2026",
+    date: "2026-09-03",
+    subject: {
+      bn: "সংসদীয় প্রশ্নোত্তর ও দক্ষতা উন্নয়ন",
+      en: "Parliamentary Q&A and skill development",
+    },
+    title: {
+      bn: "শ্রমবাজার সৃষ্টিতে প্রশিক্ষণ ও দক্ষতা উন্নয়নে সরকারের পরিকল্পনা কী? — একাত্তর টিভি",
+      en: "What Is the Government Plan on Training & Skill Development for Labor Market Creation? — Ekattor TV",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
+    sourceLabel: { bn: "একাত্তর টিভি", en: "Ekattor TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "speech-ntv-cooperation-reforms-2026",
     date: "2026-04-29",
     subject: {

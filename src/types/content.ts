@@ -39,6 +39,8 @@ export interface ParliamentActivity extends Verifiable {
   excerpt: LocalText;
   body: LocalText[]; // paragraphs
   session?: LocalText;
+  youtubeId?: string;
+  videoUrl?: string;
 }
 
 export type InitiativeStatus = "planned" | "ongoing" | "completed";

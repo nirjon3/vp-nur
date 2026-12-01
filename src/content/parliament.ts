@@ -71,6 +71,32 @@ export const parliamentActivities: ParliamentActivity[] = [
     updatedAt: "2026-11-17",
   },
   {
+    slug: "question-labor-market-training-skills",
+    date: "2026-09-03",
+    category: "question",
+    title: {
+      bn: "শ্রমবাজার সৃষ্টিতে প্রশিক্ষণ ও দক্ষতা উন্নয়নে সরকারের পরিকল্পনা কী?",
+      en: "Parliamentary Q&A: Government Plans on Training & Skill Development for Labor Market Creation",
+    },
+    excerpt: {
+      bn: "বৈদেশিক শ্রমবাজার সম্প্রসারণ, কর্মীদের কারিগরি প্রশিক্ষণ ও দক্ষতা উন্নয়নে সরকারের পরিকল্পনা বিষয়ে জাতীয় সংসদে প্রশ্নোত্তর।",
+      en: "Parliamentary Q&A addressing government initiatives for technical training, skill development, and overseas labor market expansion.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের প্রশ্নোত্তর পর্বে বৈদেশিক কর্মসংস্থান ও শ্রমবাজার সৃষ্টিতে কর্মীদের কারিগরি প্রশিক্ষণ ও দক্ষতা উন্নয়নে সরকারের গৃহীত পরিকল্পনা তুলে ধরা হয়।",
+        en: "During the parliamentary question-and-answer session, government plans for workforce training, skill development, and expanding international labor markets were presented.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "7wmIq7NnaJw",
+    videoUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
+    sourceUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
+    sourceLabel: { bn: "একাত্তর টিভি", en: "Ekattor TV" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
+  {
     slug: "question-salinity",
     date: "2026-09-17",
     category: "question",

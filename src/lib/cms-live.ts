@@ -101,7 +101,7 @@ export async function getLiveSpeeches(): Promise<Speech[]> {
       });
       if (!res.docs || res.docs.length === 0) return defaultSpeeches;
 
-      return res.docs.map((item: unknown): Speech => {
+      const liveSpeeches = res.docs.map((item: unknown): Speech => {
         const doc = item as PayloadDoc;
         const verification = doc.verification as { status?: "pending" | "verified" } | undefined;
         const transcript = doc.transcript as { paragraph: LocalText }[] | undefined;
@@ -118,6 +118,10 @@ export async function getLiveSpeeches(): Promise<Speech[]> {
           updatedAt: doc.updatedAt ? String(doc.updatedAt) : undefined,
         };
       });
+
+      const liveIds = new Set(liveSpeeches.map((s) => s.id));
+      const missingDefaults = defaultSpeeches.filter((s) => !liveIds.has(s.id));
+      return [...missingDefaults, ...liveSpeeches];
     } catch {
       return defaultSpeeches;
     }
@@ -176,22 +180,33 @@ export async function getLiveParliamentActivities(): Promise<ParliamentActivity[
       });
       if (!res.docs || res.docs.length === 0) return defaultParliament;
 
-      return res.docs.map((item: unknown): ParliamentActivity => {
+      const defaultBySlug = new Map(defaultParliament.map((p) => [p.slug, p]));
+      const liveItems = res.docs.map((item: unknown): ParliamentActivity => {
         const doc = item as PayloadDoc;
+        const slug = String(doc.slug ?? "");
         const verification = doc.verification as { status?: "pending" | "verified" } | undefined;
         const body = doc.body as { paragraph: LocalText }[] | undefined;
+        const fallback = defaultBySlug.get(slug);
         return {
-          slug: String(doc.slug ?? ""),
+          slug,
           category: (doc.category as ParliamentCategory) ?? "speech",
           date: String(doc.date ?? ""),
           title: doc.title as LocalText,
           excerpt: doc.excerpt as LocalText,
           body: body?.map((b) => b.paragraph) ?? [],
           session: (doc.session as LocalText) || undefined,
+          youtubeId: fallback?.youtubeId,
+          videoUrl: fallback?.videoUrl,
+          sourceUrl: fallback?.sourceUrl,
+          sourceLabel: fallback?.sourceLabel,
           verification: verification?.status ?? "verified",
           updatedAt: doc.updatedAt ? String(doc.updatedAt) : undefined,
         };
       });
+
+      const liveSlugs = new Set(liveItems.map((p) => p.slug));
+      const missingDefaults = defaultParliament.filter((p) => !liveSlugs.has(p.slug));
+      return [...missingDefaults, ...liveItems];
     } catch {
       return defaultParliament;
     }

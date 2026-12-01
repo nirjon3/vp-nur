@@ -2,16 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  Search,
-  Mic,
-  HelpCircle,
-  FileText,
-  Users,
-  ShieldCheck,
-  Calendar,
-  ArrowRight,
-} from "lucide-react";
+import Image from "next/image";
+import { Search, Play, ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -24,39 +16,27 @@ const categoryInfo: Record<
   ParliamentCategory,
   {
     label: { bn: string; en: string };
-    icon: typeof Mic;
-    color: string;
     badgeClass: string;
   }
 > = {
   speech: {
     label: { bn: "বক্তব্য ও ভাষণ", en: "Speech & Debate" },
-    icon: Mic,
-    color: "text-emerald-700 bg-emerald-50 border-emerald-200",
     badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-300",
   },
   question: {
     label: { bn: "সংসদীয় প্রশ্নোত্তর", en: "Parliamentary Q&A" },
-    icon: HelpCircle,
-    color: "text-blue-700 bg-blue-50 border-blue-200",
     badgeClass: "bg-blue-50 text-blue-800 border-blue-300",
   },
   bill: {
     label: { bn: "বিল ও প্রস্তাবনা", en: "Bills & Motions" },
-    icon: FileText,
-    color: "text-amber-700 bg-amber-50 border-amber-200",
     badgeClass: "bg-amber-50 text-amber-800 border-amber-300",
   },
   committee: {
     label: { bn: "স্থায়ী কমিটি বৈঠক", en: "Standing Committee" },
-    icon: Users,
-    color: "text-purple-700 bg-purple-50 border-purple-200",
     badgeClass: "bg-purple-50 text-purple-800 border-purple-300",
   },
   responsibility: {
     label: { bn: "দাপ্তরিক প্রতিবেদন", en: "Official Report" },
-    icon: ShieldCheck,
-    color: "text-teal-700 bg-teal-50 border-teal-200",
     badgeClass: "bg-teal-50 text-teal-800 border-teal-300",
   },
 };
@@ -73,6 +53,7 @@ export function ParliamentBrowser({
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<ParliamentCategory | "all">("all");
   const [page, setPage] = React.useState(1);
+  const [playingSlug, setPlayingSlug] = React.useState<string | null>(null);
 
   // Dynamic counts for each category
   const counts = React.useMemo(() => {
@@ -147,7 +128,7 @@ export function ParliamentBrowser({
           />
         </label>
 
-        {/* Filter Pills with Counts */}
+        {/* Clean Filter Pills with Counts (No category icons) */}
         <div
           className="flex flex-wrap items-center gap-2"
           role="group"
@@ -158,7 +139,6 @@ export function ParliamentBrowser({
             const count = counts[c] || 0;
             const label =
               c === "all" ? (bn ? "সব কার্যক্রম" : "All Records") : categoryInfo[c].label[locale];
-            const Icon = c !== "all" ? categoryInfo[c].icon : null;
 
             return (
               <button
@@ -166,13 +146,12 @@ export function ParliamentBrowser({
                 type="button"
                 onClick={() => setCategory(c)}
                 aria-pressed={isSelected}
-                className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-[12px] font-semibold transition-all shadow-2xs ${
+                className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 sm:px-3.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-all shadow-2xs ${
                   isSelected
                     ? "border-forest bg-forest text-gold"
                     : "border-line-strong bg-white text-body hover:border-forest hover:text-forest"
                 }`}
               >
-                {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
                 <span>{label}</span>
                 <span
                   className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10.5px] font-bold ${
@@ -196,7 +175,7 @@ export function ParliamentBrowser({
         </p>
       </div>
 
-      {/* Modern Institutional Card Grid */}
+      {/* Clean Institutional Card Grid */}
       {pageItems.length === 0 ? (
         <div className="mt-12 rounded-[2px] border border-dashed border-line-strong bg-offwhite p-12 text-center text-muted">
           <p className="text-[15px] font-semibold text-charcoal">
@@ -212,67 +191,94 @@ export function ParliamentBrowser({
         <div className="mt-6 grid grid-cols-1 gap-5 sm:gap-6">
           {pageItems.map((item) => {
             const info = categoryInfo[item.category];
-            const Icon = info.icon;
+            const isPlaying = playingSlug === item.slug;
 
             return (
               <article
                 key={item.slug}
-                className="group relative overflow-hidden rounded-xl border border-line bg-white p-4.5 sm:p-6 sm:p-7 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-md"
+                className="group relative overflow-hidden rounded-xl border border-line bg-white p-5 sm:p-7 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-md"
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-4">
-                    {/* Left Category Icon Avatar */}
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border ${info.color} shadow-2xs`}
-                    >
-                      <Icon className="h-5 w-5" />
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="flex-1">
+                    {/* Meta bar: Category Badge + Session Tag + Date */}
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                      <span
+                        className={`inline-flex items-center rounded-[2px] border px-2.5 py-0.5 text-[11.5px] font-semibold ${info.badgeClass}`}
+                      >
+                        {info.label[locale]}
+                      </span>
+                      {item.session && (
+                        <>
+                          <span className="text-muted/40">•</span>
+                          <span className="text-[12px] font-semibold text-forest">
+                            {item.session[locale]}
+                          </span>
+                        </>
+                      )}
+                      <span className="text-muted/40">•</span>
+                      <time
+                        dateTime={item.date}
+                        className="text-[12px] font-medium text-muted"
+                      >
+                        {formatDateShort(item.date, locale)}
+                      </time>
                     </div>
 
-                    <div>
-                      {/* Meta bar: Category Badge + Session Tag + Date */}
-                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11.5px] font-semibold ${info.badgeClass}`}
-                        >
-                          {info.label[locale]}
-                        </span>
-                        {item.session && (
-                          <>
-                            <span className="text-muted/40">•</span>
-                            <span className="text-[12px] font-semibold text-forest">
-                              {item.session[locale]}
-                            </span>
-                          </>
+                    {/* Title */}
+                    <h2 className="bn-heading mt-3 text-[18px] font-bold leading-snug text-forest transition-colors group-hover:text-forest-deep sm:text-[20px]">
+                      <Link
+                        href={localePath(locale, `/parliament/${item.slug}`)}
+                        className="focus:outline-none"
+                      >
+                        {item.title[locale]}
+                      </Link>
+                    </h2>
+
+                    {/* Excerpt */}
+                    <p className="bn mt-2 text-[14.5px] leading-relaxed text-body">
+                      {item.excerpt[locale]}
+                    </p>
+
+                    {/* Embedded Video Player (when attached) */}
+                    {item.youtubeId ? (
+                      <div className="mt-4 max-w-xl overflow-hidden rounded-lg border border-line bg-black shadow-xs">
+                        {isPlaying ? (
+                          <div className="aspect-video w-full">
+                            <iframe
+                              src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
+                              title={item.title[locale]}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              className="h-full w-full border-0"
+                            />
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setPlayingSlug(item.slug)}
+                            aria-label={bn ? `ভিডিও দেখুন: ${item.title.bn}` : `Play video: ${item.title.en}`}
+                            className="group/vid relative block aspect-video w-full overflow-hidden text-left"
+                          >
+                            <Image
+                              src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
+                              alt={item.title[locale]}
+                              fill
+                              unoptimized
+                              className="object-cover transition-transform duration-300 group-hover/vid:scale-103"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover/vid:bg-black/20">
+                              <span className="flex h-13 w-13 items-center justify-center rounded-full bg-forest text-white shadow-lg ring-2 ring-gold transition-transform group-hover/vid:scale-110">
+                                <Play className="ml-0.5 h-5 w-5 fill-current" />
+                              </span>
+                            </div>
+                          </button>
                         )}
-                        <span className="text-muted/40">•</span>
-                        <time
-                          dateTime={item.date}
-                          className="flex items-center gap-1 text-[12px] font-medium text-muted"
-                        >
-                          <Calendar className="h-3.5 w-3.5 text-muted/70" />
-                          {formatDateShort(item.date, locale)}
-                        </time>
                       </div>
-
-                      {/* Title */}
-                      <h2 className="bn-heading mt-3 text-[18px] font-bold leading-snug text-forest transition-colors group-hover:text-forest-deep sm:text-[20px]">
-                        <Link
-                          href={localePath(locale, `/parliament/${item.slug}`)}
-                          className="focus:outline-none"
-                        >
-                          {item.title[locale]}
-                        </Link>
-                      </h2>
-
-                      {/* Excerpt */}
-                      <p className="bn mt-2 text-[14.5px] leading-relaxed text-body">
-                        {item.excerpt[locale]}
-                      </p>
-                    </div>
+                    ) : null}
                   </div>
 
                   {/* Right Action Link */}
-                  <div className="sm:self-center shrink-0">
+                  <div className="lg:self-center shrink-0">
                     <Link
                       href={localePath(locale, `/parliament/${item.slug}`)}
                       className="inline-flex items-center gap-1.5 rounded-[2px] border border-forest/20 bg-forest/5 px-3.5 py-2 text-[12.5px] font-bold text-forest transition-all group-hover:border-forest group-hover:bg-forest group-hover:text-white"

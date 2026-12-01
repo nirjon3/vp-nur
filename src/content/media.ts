@@ -138,6 +138,25 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-11-17",
   },
   {
+    id: "video-parliament-qa-training-skills",
+    kind: "speech",
+    title: {
+      bn: "শ্রমবাজার সৃষ্টিতে প্রশিক্ষণ ও দক্ষতা উন্নয়নে সরকারের পরিকল্পনা কী? — একাত্তর টিভি",
+      en: "Government Plan on Training & Skill Development for Labor Market Creation — Ekattor TV",
+    },
+    youtubeId: "7wmIq7NnaJw",
+    imageUrl: "/images/videos/parliament-training-skills.jpg",
+    date: "2026-09-03",
+    caption: {
+      bn: "জাতীয় সংসদের প্রশ্নোত্তর পর্বে শ্রমবাজার সৃষ্টি ও কর্মীদের দক্ষতা উন্নয়ন পরিকল্পনা নিয়ে বক্তব্য।",
+      en: "Parliamentary Q&A highlighting government plans on workforce training and labor market creation.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
+    sourceLabel: { bn: "একাত্তর টিভি", en: "Ekattor TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-patuakhali-speech",
     kind: "speech",
     title: {
