@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { constituency } from "@/content/constituency";
@@ -36,40 +36,24 @@ export function ConstituencySection({ locale }: { locale: Locale }) {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Enhanced Priority Cards */}
-          <div className="flex flex-col justify-between lg:col-span-7">
-            <div>
-              <h3 className="bn-heading text-lg font-bold text-forest">
-                {bn ? "মূল উন্নয়ন অগ্রাধিকারসমূহ" : "Core Development Priorities"}
-              </h3>
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {constituency.priorities.map((p) => (
-                  <div
-                    key={p.id}
-                    className="group flex flex-col justify-between rounded-[2px] border border-line bg-white p-4 shadow-2xs transition-all hover:border-forest/40 hover:shadow-xs"
-                  >
-                    <h4 className="bn-heading text-[15px] font-bold leading-snug text-charcoal">
-                      {p.title[locale]}
-                    </h4>
-                    <p className="bn mt-2 text-[12.5px] leading-relaxed text-muted line-clamp-2">
-                      {p.body[locale]}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick fact bar */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 rounded-[2px] border border-line bg-white p-3.5 text-[12.5px] text-muted">
-              <span className="flex items-center gap-1.5 font-semibold text-forest">
-                <MapPin className="h-4 w-4 text-gold-deep" />
-                {bn ? "উপজেলা: গালাচিপা ও দশমিনা" : "Upazilas: Galachipa & Dashmina"}
-              </span>
-              <span className="text-line-strong">•</span>
-              <span>
-                {bn
-                  ? "উপকূলীয় ও নদীবেষ্টিত এলাকা"
-                  : "Coastal and estuarial belt"}
-              </span>
+          <div className="lg:col-span-7">
+            <h3 className="bn-heading text-lg font-bold text-forest">
+              {bn ? "মূল উন্নয়ন অগ্রাধিকারসমূহ" : "Core Development Priorities"}
+            </h3>
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {constituency.priorities.map((p) => (
+                <div
+                  key={p.id}
+                  className="group flex flex-col justify-between rounded-[2px] border border-line bg-white p-4 shadow-2xs transition-all hover:border-forest/40 hover:shadow-xs"
+                >
+                  <h4 className="bn-heading text-[15px] font-bold leading-snug text-charcoal">
+                    {p.title[locale]}
+                  </h4>
+                  <p className="bn mt-2 text-[12.5px] leading-relaxed text-muted line-clamp-2">
+                    {p.body[locale]}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
