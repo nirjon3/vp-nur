@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDateShort } from "@/lib/format";
+import { getYoutubeEmbedUrl } from "@/lib/youtube";
 import type { ParliamentActivity, ParliamentCategory } from "@/types/content";
 
 const PAGE_SIZE = 6;
@@ -247,7 +248,7 @@ export function ParliamentBrowser({
                         {isPlaying ? (
                           <div className="aspect-video w-full">
                             <iframe
-                              src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
+                              src={getYoutubeEmbedUrl(item.youtubeId, item.videoUrl, true)}
                               title={item.title[locale]}
                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                               allowFullScreen

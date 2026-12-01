@@ -108,4 +108,30 @@ export const parliamentActivities: ParliamentActivity[] = [
     verification: "verified",
     updatedAt: "2026-12-01",
   },
+  {
+    slug: "bill-parliament-tabling-2026",
+    date: "2026-04-08",
+    category: "bill",
+    title: {
+      bn: "জাতীয় সংসদে বিল উত্থাপন — প্রতিমন্ত্রী মোঃ নুরুল হক নুর",
+      en: "Introducing Parliamentary Bill in the National Parliament — State Minister Md. Nurul Haque Nur",
+    },
+    excerpt: {
+      bn: "জাতীয় সংসদের অধিবেশনে মন্ত্রণালয়ের পক্ষ থেকে আনুষ্ঠানিকভাবে বিল উত্থাপন করেন মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর।",
+      en: "State Minister Md. Nurul Haque Nur formally introducing a legislative bill on the floor of the National Parliament.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের অধিবেশনে প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়ের মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর আনুষ্ঠানিকভাবে বিল উত্থাপন করেন এবং সংসদে প্রস্তাবনার মূল দিকগুলো উপস্থাপন করেন।",
+        en: "During the sitting of the National Parliament, State Minister Md. Nurul Haque Nur formally tabled the bill before the House and outlined its key legislative provisions.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "twsxfB6lOZs",
+    videoUrl: "https://www.youtube.com/watch?v=twsxfB6lOZs&t=32s",
+    sourceUrl: "https://www.youtube.com/watch?v=twsxfB6lOZs&t=32s",
+    sourceLabel: { bn: "যমুনা টিভি", en: "Jamuna TV" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
 ];

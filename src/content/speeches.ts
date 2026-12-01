@@ -59,6 +59,24 @@ export const speeches: Speech[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "bill-parliament-tabling-2026",
+    date: "2026-04-08",
+    subject: {
+      bn: "সংসদে বিল উত্থাপন",
+      en: "Parliamentary bill introduction",
+    },
+    title: {
+      bn: "জাতীয় সংসদে বিল উত্থাপন — প্রতিমন্ত্রী মোঃ নুরুল হক নুর (যমুনা টিভি)",
+      en: "Introducing Parliamentary Bill in Parliament — State Minister Md. Nurul Haque Nur (Jamuna TV)",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=twsxfB6lOZs&t=32s",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=twsxfB6lOZs&t=32s",
+    sourceLabel: { bn: "যমুনা টিভি", en: "Jamuna TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "speech-parliament-address-2026",
     date: "2026-07-14",
     subject: {

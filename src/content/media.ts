@@ -195,6 +195,25 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "video-bill-parliament-tabling",
+    kind: "speech",
+    title: {
+      bn: "জাতীয় সংসদে বিল উত্থাপন — প্রতিমন্ত্রী মোঃ নুরুল হক নুর (যমুনা টিভি)",
+      en: "Introducing Parliamentary Bill in Parliament — State Minister Md. Nurul Haque Nur (Jamuna TV)",
+    },
+    youtubeId: "twsxfB6lOZs",
+    imageUrl: "/images/videos/parliament-bill-twsxfb.jpg",
+    date: "2026-04-08",
+    caption: {
+      bn: "জাতীয় সংসদের অধিবেশনে আনুষ্ঠানিকভাবে বিল উত্থাপন করেন মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর।",
+      en: "State Minister Md. Nurul Haque Nur formally introducing a legislative bill on the floor of Parliament.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=twsxfB6lOZs&t=32s",
+    sourceLabel: { bn: "যমুনা টিভি", en: "Jamuna TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-parliament-speech-debate",
     kind: "speech",
     title: {

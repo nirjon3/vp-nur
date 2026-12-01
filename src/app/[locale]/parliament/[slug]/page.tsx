@@ -10,6 +10,7 @@ import { Container } from "@/components/ui/layout";
 import { VerificationBadge, SourceLine } from "@/components/shared/verification";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/format";
+import { getYoutubeEmbedUrl } from "@/lib/youtube";
 import { parliamentActivities } from "@/content/parliament";
 import { getLiveParliamentActivities } from "@/lib/cms-live";
 
@@ -92,7 +93,7 @@ export default async function ParliamentDetailPage({
             {item.youtubeId ? (
               <div className="mt-8 aspect-video w-full overflow-hidden rounded-lg border border-line bg-black shadow-sm">
                 <iframe
-                  src={`https://www.youtube.com/embed/${item.youtubeId}?rel=0`}
+                  src={getYoutubeEmbedUrl(item.youtubeId, item.videoUrl, false)}
                   title={item.title[locale]}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
