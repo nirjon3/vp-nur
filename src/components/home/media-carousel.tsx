@@ -3,19 +3,15 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
-import { getCircularOffset } from "@/lib/carousel";
+import { formatDateShort } from "@/lib/format";
 import {
   PhotoLightboxModal,
   type LightboxPhoto,
 } from "@/components/shared/photo-lightbox-modal";
 import type { MediaItem } from "@/types/content";
-
-interface PhotoSlide extends LightboxPhoto {
-  key: string;
-}
 
 export function MediaCarousel({
   items,
@@ -25,185 +21,113 @@ export function MediaCarousel({
   locale: Locale;
 }) {
   const bn = locale === "bn";
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [active, setActive] = React.useState<MediaItem | null>(null);
   const [isPaused, setIsPaused] = React.useState(false);
-  const [lightboxIndex, setLightboxIndex] = React.useState<number | null>(null);
-  const touchStartX = React.useRef<number | null>(null);
 
-  // Flatten all unique gallery photos cleanly so every album photo participates
-  const slides = React.useMemo<PhotoSlide[]>(() => {
-    const out: PhotoSlide[] = [];
-    const seen = new Set<string>();
-    for (const item of items) {
-      const list =
-        item.images && item.images.length > 0
-          ? item.images
-          : item.imageUrl
-          ? [item.imageUrl]
-          : [];
-      list.forEach((src, i) => {
-        if (!seen.has(src)) {
-          seen.add(src);
-          out.push({
-            key: `${item.id}-${i}`,
-            src,
-            alt: item.title[locale],
-          });
-        }
-      });
-    }
-    return out;
-  }, [items, locale]);
+  // Duplicate items for a seamless continuous infinite scroll loop
+  const duplicated = React.useMemo(() => [...items, ...items], [items]);
 
-  const total = slides.length;
-  const isLightboxOpen = lightboxIndex !== null;
-
-  const handlePrev = React.useCallback(() => {
-    if (total <= 1) return;
-    setCurrentIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
-
-  const handleNext = React.useCallback(() => {
-    if (total <= 1) return;
-    setCurrentIndex((prev) => (prev + 1) % total);
-  }, [total]);
-
-  // Automatic sequential slide every 3s
-  React.useEffect(() => {
-    if (total <= 1 || isPaused || isLightboxOpen) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % total);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [total, isPaused, isLightboxOpen]);
-
-  if (total === 0) return null;
+  const lightboxPhotos = React.useMemo<LightboxPhoto[]>(() => {
+    if (!active) return [];
+    const list =
+      active.images && active.images.length > 0
+        ? active.images
+        : active.imageUrl
+        ? [active.imageUrl]
+        : [];
+    return list.map((src, idx) => ({
+      src,
+      alt: list.length > 1 ? `${active.title[locale]} — ${idx + 1}` : active.title[locale],
+    }));
+  }, [active, locale]);
 
   return (
-    <div className="relative overflow-hidden py-4 sm:py-6">
-      {/* Centered Heading */}
-      <div className="mx-auto max-w-[1280px] px-4 text-center sm:px-6 lg:px-10">
-        <h2 className="bn-heading text-2xl font-bold text-forest sm:text-3xl lg:text-[34px]">
-          {bn ? "ফটো গ্যালারি" : "Photo Gallery"}
-        </h2>
-        <div className="mx-auto mt-3 flex items-center justify-center">
-          <span className="h-[2px] w-10 bg-forest/30" />
-          <span className="mx-1.5 h-2.5 w-2.5 rounded-full bg-forest" />
-          <span className="h-[2px] w-10 bg-forest/30" />
+    <div className="relative overflow-hidden py-4">
+      {/* Header */}
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <h2 className="bn-heading text-2xl text-forest sm:text-3xl">
+              {bn ? "মাঠপর্যায়ের কার্যক্রম ও আলোকচিত্র" : "Field Work & Activities"}
+            </h2>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link
+              href={localePath(locale, "/media")}
+              className="group inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-forest hover:text-forest-deep"
+            >
+              {bn ? "সব ছবি দেখুন" : "View all photos"}
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* 3D Layered Natural-Aspect Photo Carousel */}
+      {/* Continuous 4:3 Photo Marquee Track */}
       <div
-        className="relative mx-auto mt-8 flex h-[320px] max-w-6xl items-center justify-center sm:h-[400px] lg:h-[440px]"
+        className="group/track relative mt-7 overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0]?.clientX ?? null;
-        }}
-        onTouchEnd={(e) => {
-          if (touchStartX.current === null || total <= 1) return;
-          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-          const deltaX = endX - touchStartX.current;
-          touchStartX.current = null;
-          if (deltaX > 40) handlePrev();
-          else if (deltaX < -40) handleNext();
-        }}
       >
-        {total > 1 ? (
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-            className="absolute left-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-forest shadow-lg transition-all hover:scale-110 hover:border-forest hover:bg-forest hover:text-white sm:left-4 sm:h-11 sm:w-11"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-        ) : null}
-
-        {total > 1 ? (
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-            className="absolute right-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-forest shadow-lg transition-all hover:scale-110 hover:border-forest hover:bg-forest hover:text-white sm:right-4 sm:h-11 sm:w-11"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        ) : null}
-
-        <div className="relative flex h-full w-full items-center justify-center">
-          {slides.map((slide, index) => {
-            const offset = getCircularOffset(index, currentIndex, total);
-            const isVisible = Math.abs(offset) <= 2;
-
-            let transformClass = "translate-x-0 scale-50 opacity-0 pointer-events-none z-0";
-            if (offset === 0) {
-              transformClass = "translate-x-0 scale-100 opacity-100 z-30 shadow-2xl";
-            } else if (offset === -1) {
-              transformClass =
-                "-translate-x-[32%] sm:-translate-x-[54%] lg:-translate-x-[62%] scale-[0.82] opacity-95 z-20 shadow-xl brightness-95 hover:brightness-100";
-            } else if (offset === 1) {
-              transformClass =
-                "translate-x-[32%] sm:translate-x-[54%] lg:translate-x-[62%] scale-[0.82] opacity-95 z-20 shadow-xl brightness-95 hover:brightness-100";
-            } else if (offset === -2) {
-              transformClass =
-                "hidden md:block md:-translate-x-[94%] lg:-translate-x-[112%] scale-[0.66] opacity-85 z-10 shadow-lg brightness-90 hover:brightness-100";
-            } else if (offset === 2) {
-              transformClass =
-                "hidden md:block md:translate-x-[94%] lg:translate-x-[112%] scale-[0.66] opacity-85 z-10 shadow-lg brightness-90 hover:brightness-100";
-            }
+        <div
+          className={`animate-continuous-scroll flex gap-5 px-4 ${
+            isPaused || active ? "[animation-play-state:paused]" : ""
+          }`}
+          style={{ willChange: "transform" }}
+        >
+          {duplicated.map((item, index) => {
+            const thumb = item.imageUrl;
+            if (!thumb) return null;
 
             return (
-              <div
-                key={slide.key}
-                aria-hidden={!isVisible}
-                onClick={() => {
-                  if (offset === 0) {
-                    setLightboxIndex(index);
-                  } else if (isVisible) {
-                    setCurrentIndex(index);
-                  }
-                }}
-                className={`absolute cursor-pointer overflow-hidden rounded-2xl transition-all duration-700 ease-out ${transformClass}`}
+              <button
+                key={`${item.id}-${index}`}
+                type="button"
+                onClick={() => setActive(item)}
+                aria-label={item.title[locale]}
+                className="group relative aspect-[4/3] w-[320px] shrink-0 overflow-hidden rounded-[2px] bg-forest-deep text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest sm:w-[390px] lg:w-[430px]"
               >
                 <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  width={0}
-                  height={0}
-                  sizes="(min-width: 1024px) 520px, 80vw"
-                  unoptimized
-                  style={{ width: "auto", height: "auto" }}
-                  className="block max-h-[290px] max-w-[76vw] sm:max-h-[370px] sm:max-w-[440px] lg:max-h-[410px] lg:max-w-[520px] rounded-2xl"
-                  priority={offset === 0}
+                  src={thumb}
+                  alt={item.title[locale]}
+                  fill
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(min-width: 1024px) 430px, (min-width: 640px) 390px, 320px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
-              </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-forest-ink via-forest-ink/30 to-transparent opacity-90 transition-opacity group-hover:opacity-100"
+                />
+
+                {/* Bottom Content (Photograph badge on top removed per user request) */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-4 pt-10">
+                  <p className="bn-heading text-[15.5px] font-semibold leading-snug text-white drop-shadow-sm group-hover:text-gold sm:text-[16.5px]">
+                    {item.title[locale]}
+                  </p>
+                  <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#b9c2b4]">
+                    {formatDateShort(item.date, locale)}
+                  </p>
+                </div>
+              </button>
             );
           })}
         </div>
       </div>
 
-      {/* Centered Pill CTA ("আরও দেখুন" / "View More") */}
-      <div className="mt-7 text-center">
-        <Link
-          href={localePath(locale, "/media")}
-          className="inline-flex items-center justify-center rounded-full bg-forest px-8 py-2.5 text-[13.5px] font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-forest-deep"
-        >
-          {bn ? "আরও দেখুন" : "View More"}
-        </Link>
-      </div>
-
-      {/* Full Multi-Photo 3D Lightbox System (Auto-slide, Prev/Next, Swipe, Natural Size) */}
+      {/* Multi-Photo 3D Natural-Aspect Lightbox Modal */}
       <PhotoLightboxModal
-        isOpen={isLightboxOpen}
-        photos={slides}
-        initialIndex={lightboxIndex ?? 0}
-        onClose={() => setLightboxIndex(null)}
+        isOpen={Boolean(active && lightboxPhotos.length > 0)}
+        photos={lightboxPhotos}
+        onClose={() => setActive(null)}
         closeLabel={bn ? "বন্ধ করুন" : "Close"}
         prevLabel={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
         nextLabel={bn ? "পরবর্তী ছবি" : "Next photo"}
-        ariaLabel={slides[lightboxIndex ?? 0]?.alt ?? (bn ? "ফটো গ্যালারি" : "Photo Gallery")}
+        ariaLabel={active?.title[locale] ?? (bn ? "ছবি" : "Photo")}
       />
     </div>
   );
