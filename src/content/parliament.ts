@@ -75,6 +75,32 @@ export const parliamentActivities: ParliamentActivity[] = [
     updatedAt: "2026-12-01",
   },
   {
+    slug: "speech-expatriate-welfare-rtnn-2026",
+    date: "2026-09-06",
+    category: "speech",
+    title: {
+      bn: "সংসদে প্রবাসীদের নিয়ে যা বললেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর",
+      en: "State Minister Md. Nurul Haque Nur's Parliamentary Speech on Expatriates — RTNN News",
+    },
+    excerpt: {
+      bn: "প্রবাসী কর্মীদের কল্যাণ, নিরাপদ অভিবাসন এবং বৈদেশিক কর্মসংস্থান সুরক্ষায় জাতীয় সংসদে প্রতিমন্ত্রী মোঃ নুরুল হক নুরের বক্তব্য।",
+      en: "Parliamentary speech by State Minister Md. Nurul Haque Nur focusing on expatriate workers' welfare, safe migration, and overseas employment protection.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের অধিবেশনে প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়ের মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর প্রবাসীদের অধিকার, সেবা সহজীকরণ এবং নিরাপদ অভিবাসন নিশ্চিতকরণে সরকারের অবস্থান তুলে ধরেন।",
+        en: "Addressing the National Parliament, State Minister for Expatriates' Welfare & Overseas Employment Md. Nurul Haque Nur outlined government efforts to protect migrant workers' rights, streamline consular services, and ensure safe overseas employment.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "jCwJNOkeiFA",
+    videoUrl: "https://www.youtube.com/watch?v=jCwJNOkeiFA",
+    sourceUrl: "https://www.youtube.com/watch?v=jCwJNOkeiFA",
+    sourceLabel: { bn: "আরটিএনএন নিউজ", en: "RTNN News" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
+  {
     slug: "speech-coastal-embankment",
     date: "2026-10-08",
     category: "speech",
@@ -119,6 +145,32 @@ export const parliamentActivities: ParliamentActivity[] = [
     videoUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
     sourceUrl: "https://www.youtube.com/watch?v=7wmIq7NnaJw",
     sourceLabel: { bn: "একাত্তর টিভি", en: "Ekattor TV" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
+  {
+    slug: "question-expatriate-services-somoy-2026",
+    date: "2026-09-06",
+    category: "question",
+    title: {
+      bn: "প্রবাসীদের সেবা নিয়ে সংসদে যা জানালেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর",
+      en: "Parliamentary Q&A: Expatriate Services Addressed by State Minister Md. Nurul Haque Nur",
+    },
+    excerpt: {
+      bn: "প্রবাসী কর্মীদের দাপ্তরিক সেবা, কল্যাণমূলক সহায়তা এবং মন্ত্রণালয়ের কার্যকর পদক্ষেপ নিয়ে জাতীয় সংসদের প্রশ্নোত্তর পর্বে বক্তব্য।",
+      en: "Parliamentary question-and-answer response detailing ministry measures to improve expatriate services and worker welfare.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের প্রশ্নোত্তর পর্বে মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর প্রবাসীদের দ্রুত সেবা প্রদান, পাসপোর্ট ও বিমানবন্দর সহায়তা এবং বিদেশগামী কর্মীদের সুরক্ষা জোরদারের বিষয়ে বিস্তারিত জবাব দেন।",
+        en: "During the parliamentary Q&A session, State Minister Md. Nurul Haque Nur responded to questions regarding faster administrative support, airport facilitation, and strengthening protections for Bangladeshi workers abroad.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "UCvLbz9E35A",
+    videoUrl: "https://www.youtube.com/watch?v=UCvLbz9E35A",
+    sourceUrl: "https://www.youtube.com/watch?v=UCvLbz9E35A",
+    sourceLabel: { bn: "সময় টিভি", en: "SOMOY TV" },
     verification: "verified",
     updatedAt: "2026-12-01",
   },

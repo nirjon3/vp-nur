@@ -138,6 +138,44 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-11-17",
   },
   {
+    id: "video-speech-expatriate-rtnn",
+    kind: "speech",
+    title: {
+      bn: "সংসদে প্রবাসীদের নিয়ে যা বললেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — আরটিএনএন নিউজ",
+      en: "State Minister Md. Nurul Haque Nur's Parliamentary Speech on Expatriates — RTNN News",
+    },
+    youtubeId: "jCwJNOkeiFA",
+    imageUrl: "/images/videos/speech-jcwjno.jpg",
+    date: "2026-09-06",
+    caption: {
+      bn: "জাতীয় সংসদে প্রবাসী কল্যাণ ও নিরাপদ অভিবাসন বিষয়ে মাননীয় প্রতিমন্ত্রীর বক্তব্য।",
+      en: "Parliamentary speech by State Minister Md. Nurul Haque Nur on expatriate welfare and safe migration.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=jCwJNOkeiFA",
+    sourceLabel: { bn: "আরটিএনএন নিউজ", en: "RTNN News" },
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "video-parliament-qa-expatriate-services",
+    kind: "speech",
+    title: {
+      bn: "প্রবাসীদের সেবা নিয়ে সংসদে যা জানালেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — সময় টিভি",
+      en: "Parliamentary Q&A: Expatriate Services Addressed by State Minister Md. Nurul Haque Nur — SOMOY TV",
+    },
+    youtubeId: "UCvLbz9E35A",
+    imageUrl: "/images/videos/parliament-qa-ucvlbz.jpg",
+    date: "2026-09-06",
+    caption: {
+      bn: "জাতীয় সংসদের প্রশ্নোত্তর পর্বে প্রবাসীদের সেবা ও সুরক্ষা বিষয়ে প্রতিমন্ত্রীর জবাব।",
+      en: "Parliamentary Q&A response on improving services and welfare protections for Bangladeshi expatriates.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=UCvLbz9E35A",
+    sourceLabel: { bn: "সময় টিভি", en: "SOMOY TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-parliament-qa-training-skills",
     kind: "speech",
     title: {

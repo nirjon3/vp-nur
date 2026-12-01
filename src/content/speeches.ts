@@ -5,6 +5,42 @@ import type { Speech } from "@/types/content";
  */
 export const speeches: Speech[] = [
   {
+    id: "speech-expatriate-welfare-rtnn-2026",
+    date: "2026-09-06",
+    subject: {
+      bn: "প্রবাসী কল্যাণ ও সংসদীয় বক্তব্য",
+      en: "Expatriate welfare and parliamentary address",
+    },
+    title: {
+      bn: "সংসদে প্রবাসীদের নিয়ে যা বললেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — আরটিএনএন নিউজ",
+      en: "State Minister Md. Nurul Haque Nur's Parliamentary Speech on Expatriates — RTNN News",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=jCwJNOkeiFA",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=jCwJNOkeiFA",
+    sourceLabel: { bn: "আরটিএনএন নিউজ", en: "RTNN News" },
+    updatedAt: "2026-12-01",
+  },
+  {
+    id: "parliament-qa-expatriate-services-2026",
+    date: "2026-09-06",
+    subject: {
+      bn: "সংসদীয় প্রশ্নোত্তর ও প্রবাসী সেবা",
+      en: "Parliamentary Q&A and expatriate services",
+    },
+    title: {
+      bn: "প্রবাসীদের সেবা নিয়ে সংসদে যা জানালেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — সময় টিভি",
+      en: "Parliamentary Q&A: Expatriate Services Addressed by State Minister Md. Nurul Haque Nur — SOMOY TV",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=UCvLbz9E35A",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=UCvLbz9E35A",
+    sourceLabel: { bn: "সময় টিভি", en: "SOMOY TV" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "parliament-qa-training-skills-2026",
     date: "2026-09-03",
     subject: {
