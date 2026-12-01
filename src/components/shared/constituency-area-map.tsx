@@ -122,68 +122,68 @@ export function ConstituencyAreaMap({ locale, className = "" }: ConstituencyArea
         </div>
       </div>
 
-      {/* Main Map Canvas Area */}
-      <div className="relative min-h-[380px] w-full flex-1 bg-[#f0f4f1] sm:min-h-[420px]">
+      {/* Main Map Canvas Area (Unobstructed) */}
+      <div className="relative min-h-[380px] w-full bg-[#f0f4f1] sm:min-h-[430px]">
         <ConstituencyLeafletMap
           locale={locale}
           activeView={activeArea}
           mapType={mapType}
           onSelectArea={(area) => setActiveArea(area)}
         />
+      </div>
 
-        {/* Bottom Floating Info Card overlay */}
-        <div className="pointer-events-auto absolute bottom-3 inset-x-3 z-10 rounded-[2px] border border-line bg-white/95 p-3 shadow-md backdrop-blur-xs">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5">
-              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-forest/10 text-forest">
-                <MapPin className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="bn-heading text-[13px] font-bold leading-tight text-forest">
-                  {activeArea === "dashmina"
-                    ? bn
-                      ? "দশমিনা উপজেলা (আয়তন: ৩৬৩ বর্গ কিমি · ৭টি ইউনিয়ন)"
-                      : "Dashmina Upazila (Area: 363 sq km · 7 Unions)"
-                    : activeArea === "galachipa"
-                      ? bn
-                        ? "গালাচিপা উপজেলা (আয়তন: ১,২৬৩ বর্গ কিমি · ১টি পৌরসভা, ১২টি ইউনিয়ন)"
-                        : "Galachipa Upazila (Area: 1,263 sq km · 1 Municipality, 12 Unions)"
-                      : bn
-                        ? "পটুয়াখালী-৩ আসন (গালাচিপা ও দশমিনা উপজেলা · ১৬২৬+ বর্গ কিমি)"
-                        : "Patuakhali-3 Seat (Galachipa & Dashmina Combined · 1,626+ sq km)"}
-                </p>
-                <p className="bn mt-0.5 text-[11.5px] leading-snug text-muted">
-                  {activeArea === "dashmina"
-                    ? bn
-                      ? "তেঁতুলিয়া নদী অববাহিকা ও পূর্ব উপকূলীয় জনপদ · বহরমপুর, বাঁশবাড়িয়া ও বেতাগী সানকিপুর"
-                      : "Tetulia river basin & eastern coastal belt · Bahrampur, Banshbaria & Betagi"
-                    : activeArea === "galachipa"
-                      ? bn
-                        ? "আগুনমুখা ও রামনাবাদ নদী বেষ্টিত অঞ্চল · ডাকুয়া, পানপট্টি, চর কাজল ও চর বিশ্বাস"
-                        : "Agunmukha & Rabnabad delta · Dakua, Panpatti, Char Kajal & Char Biswas"
-                      : bn
-                        ? "উপকূলীয় নদী ও চর বেষ্টিত নির্বাচনী এলাকা · তেঁতুলিয়া ও আগুনমুখা অববাহিকা"
-                        : "Coastal riverine constituency · Tetulia & Agunmukha river delta"}
-                </p>
-              </div>
+      {/* Selected Area Info Bar (Placed cleanly below map so nothing overlaps the map) */}
+      <div className="border-t border-line bg-[#f8faf7] px-3.5 py-3 sm:px-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-forest/10 text-forest">
+              <MapPin className="h-4 w-4" />
             </div>
-
-            {/* Area indicator pill */}
-            <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-[2px] bg-forest/10 px-2 py-0.5 text-[10.5px] font-semibold text-forest">
-              <span className="h-1.5 w-1.5 rounded-full bg-forest" />
-              {activeArea === "all"
-                ? bn
-                  ? "সম্পূর্ণ এলাকা"
-                  : "All Areas"
-                : activeArea === "galachipa"
+            <div>
+              <p className="bn-heading text-[13px] font-bold leading-tight text-forest">
+                {activeArea === "dashmina"
                   ? bn
-                    ? "গালাচিপা ফোকাস"
-                    : "Galachipa Focus"
-                  : bn
-                    ? "দশমিনা ফোকাস"
-                    : "Dashmina Focus"}
-            </span>
+                    ? "দশমিনা উপজেলা (আয়তন: ৩৬৩ বর্গ কিমি · ৭টি ইউনিয়ন)"
+                    : "Dashmina Upazila (Area: 363 sq km · 7 Unions)"
+                  : activeArea === "galachipa"
+                    ? bn
+                      ? "গালাচিপা উপজেলা (আয়তন: ১,২৬৩ বর্গ কিমি · ১টি পৌরসভা, ১২টি ইউনিয়ন)"
+                      : "Galachipa Upazila (Area: 1,263 sq km · 1 Municipality, 12 Unions)"
+                    : bn
+                      ? "পটুয়াখালী-৩ আসন (গালাচিপা ও দশমিনা উপজেলা · ১৬২৬+ বর্গ কিমি)"
+                      : "Patuakhali-3 Seat (Galachipa & Dashmina Combined · 1,626+ sq km)"}
+              </p>
+              <p className="bn mt-0.5 text-[11.5px] leading-snug text-muted">
+                {activeArea === "dashmina"
+                  ? bn
+                    ? "তেঁতুলিয়া নদী অববাহিকা ও পূর্ব উপকূলীয় জনপদ · বহরমপুর, বাঁশবাড়িয়া ও বেতাগী সানকিপুর"
+                    : "Tetulia river basin & eastern coastal belt · Bahrampur, Banshbaria & Betagi"
+                  : activeArea === "galachipa"
+                    ? bn
+                      ? "আগুনমুখা ও রামনাবাদ নদী বেষ্টিত অঞ্চল · ডাকুয়া, পানপট্টি, চর কাজল ও চর বিশ্বাস"
+                      : "Agunmukha & Rabnabad delta · Dakua, Panpatti, Char Kajal & Char Biswas"
+                    : bn
+                      ? "উপকূলীয় নদী ও চর বেষ্টিত নির্বাচনী এলাকা · তেঁতুলিয়া ও আগুনমুখা অববাহিকা"
+                      : "Coastal riverine constituency · Tetulia & Agunmukha river delta"}
+              </p>
+            </div>
           </div>
+
+          {/* Area indicator pill */}
+          <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-[2px] bg-forest/10 px-2 py-0.5 text-[10.5px] font-semibold text-forest">
+            <span className="h-1.5 w-1.5 rounded-full bg-forest" />
+            {activeArea === "all"
+              ? bn
+                ? "সম্পূর্ণ এলাকা"
+                : "All Areas"
+              : activeArea === "galachipa"
+                ? bn
+                  ? "গালাচিপা ফোকাস"
+                  : "Galachipa Focus"
+                : bn
+                  ? "দশমিনা ফোকাস"
+                  : "Dashmina Focus"}
+          </span>
         </div>
       </div>
 
