@@ -15,16 +15,8 @@ import { localePath } from "@/i18n/config";
 import { Container } from "@/components/ui/layout";
 import { formatDateShort } from "@/lib/format";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
+import { getCircularOffset } from "@/lib/carousel";
 import type { MediaItem } from "@/types/content";
-
-/** Compute signed shortest circular offset from current slide index. */
-function getCircularOffset(index: number, current: number, total: number): number {
-  let diff = index - current;
-  const half = Math.floor(total / 2);
-  if (diff > half) diff -= total;
-  if (diff < -half) diff += total;
-  return diff;
-}
 
 export function VideoSpeeches({
   items,

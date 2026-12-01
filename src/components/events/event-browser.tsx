@@ -353,81 +353,73 @@ export function EventBrowser({
         </div>
       )}
 
-      {/* Event Photo Lightbox Modal */}
+      {/* Event Photo Lightbox Modal (Natural photo proportions, zero black side bars) */}
       {lightbox && lightbox.event.images?.[lightbox.index] ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.event.title[locale]}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-forest-ink/95 p-3 sm:p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-[2px] bg-forest-ink shadow-2xl"
+            className="relative flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightbox(null)}
               aria-label={bn ? "বন্ধ করুন" : "Close"}
-              className="absolute right-3 top-3 z-30 flex h-10 w-10 items-center justify-center rounded-[2px] bg-forest-ink/80 text-white backdrop-blur-xs hover:bg-forest-deep"
+              className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative aspect-[4/3] sm:aspect-[16/10] max-h-[75vh] w-full bg-black">
-              <Image
-                src={lightbox.event.images[lightbox.index]}
-                alt={`${lightbox.event.title[locale]} — ${lightbox.index + 1}`}
-                fill
-                sizes="(min-width: 1024px) 56rem, 100vw"
-                className="object-contain"
-                priority
-              />
+            {lightbox.event.images.length > 1 ? (
+              <>
+                <span className="fixed left-4 top-4 z-50 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 text-[12px] font-bold text-white shadow-lg backdrop-blur-md">
+                  {lightbox.index + 1} / {lightbox.event.images.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const total = lightbox.event.images?.length ?? 1;
+                    setLightbox((prev) =>
+                      prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
+                    );
+                  }}
+                  aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
+                  className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:left-6"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const total = lightbox.event.images?.length ?? 1;
+                    setLightbox((prev) =>
+                      prev ? { ...prev, index: (prev.index + 1) % total } : null
+                    );
+                  }}
+                  aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
+                  className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:right-6"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </>
+            ) : null}
 
-              {lightbox.event.images.length > 1 ? (
-                <>
-                  <span className="absolute left-3 top-3 z-20 rounded-[2px] bg-forest-ink/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                    {lightbox.index + 1} / {lightbox.event.images.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const total = lightbox.event.images?.length ?? 1;
-                      setLightbox((prev) =>
-                        prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
-                      );
-                    }}
-                    aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-                    className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-forest-ink/75 text-white hover:bg-forest hover:text-gold"
-                  >
-                    <ChevronLeft className="h-6 w-6" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const total = lightbox.event.images?.length ?? 1;
-                      setLightbox((prev) =>
-                        prev ? { ...prev, index: (prev.index + 1) % total } : null
-                      );
-                    }}
-                    aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-                    className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-forest-ink/75 text-white hover:bg-forest hover:text-gold"
-                  >
-                    <ChevronRight className="h-6 w-6" />
-                  </button>
-                </>
-              ) : null}
-            </div>
-
-            <div className="p-4 bg-forest-ink">
-              <p className="bn-heading text-sm sm:text-base font-bold text-white">
-                {lightbox.event.title[locale]}
-              </p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[#b9c2b4]">
-                {formatDateShort(lightbox.event.date, locale)} · {lightbox.event.location[locale]}
-              </p>
-            </div>
+            <Image
+              src={lightbox.event.images[lightbox.index]}
+              alt={`${lightbox.event.title[locale]} — ${lightbox.index + 1}`}
+              width={0}
+              height={0}
+              sizes="90vw"
+              unoptimized
+              style={{ width: "auto", height: "auto" }}
+              className="block max-h-[86vh] max-w-[90vw] rounded-2xl shadow-2xl"
+              priority
+            />
           </div>
         </div>
       ) : null}

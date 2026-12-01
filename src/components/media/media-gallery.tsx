@@ -14,6 +14,7 @@ import {
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDateShort } from "@/lib/format";
+import { getCircularOffset } from "@/lib/carousel";
 import type { MediaItem, MediaKind } from "@/types/content";
 
 const kinds: (MediaKind | "all")[] = ["all", "photo", "video", "interview", "speech", "event"];
@@ -246,92 +247,188 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
         </ul>
       )}
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal: Video uses 16:9 player; Photos show pure natural-size photo / 3D slider with zero black side bars */}
       {active ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={active.title[locale]}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-forest-ink/95 p-3 sm:p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
           onClick={() => setActive(null)}
         >
-          <div
-            className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1710] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setActive(null)}
-              aria-label={dict.common.close}
-              className="absolute right-3.5 top-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
+          {active.youtubeId ? (
+            <div
+              className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b1710] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X aria-hidden="true" className="h-4.5 w-4.5" />
-            </button>
-
-            {/* Media Canvas */}
-            <div className="relative w-full flex-1 bg-black">
-              {active.youtubeId ? (
-                <div className="aspect-video w-full overflow-hidden">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${encodeURIComponent(active.youtubeId)}?rel=0&autoplay=1`}
-                    title={active.title[locale]}
-                    className="h-full w-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setActive(null)}
+                aria-label={dict.common.close}
+                className="absolute right-3.5 top-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
+              >
+                <X aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+              <div className="aspect-video w-full overflow-hidden bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${encodeURIComponent(active.youtubeId)}?rel=0&autoplay=1`}
+                  title={active.title[locale]}
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="border-t border-white/10 bg-[#0b1710] px-5 py-4 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="bn-heading text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                    {active.title[locale]}
+                  </p>
+                  {active.sourceUrl ? (
+                    <a
+                      href={active.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11.5px] font-semibold text-gold transition-colors hover:bg-gold hover:text-forest-ink"
+                    >
+                      <span>{active.sourceLabel?.[locale] ?? (bn ? "উৎস দেখুন" : "View source")}</span>
+                      <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                    </a>
+                  ) : null}
                 </div>
-              ) : currentDisplayImage ? (
-                <div
-                  onClick={handleImageTap}
-                  className={`relative aspect-[4/3] sm:aspect-[16/10] max-h-[62vh] w-full overflow-hidden bg-gradient-to-b from-black via-[#060c08] to-black flex items-center justify-center ${
-                    allActiveImages.length > 1 ? "cursor-pointer select-none" : ""
-                  }`}
-                >
+              </div>
+            </div>
+          ) : currentDisplayImage ? (
+            <div
+              className="relative flex w-full max-w-6xl items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Floating Close Button */}
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setActive(null)}
+                aria-label={dict.common.close}
+                className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+
+              {/* Floating Counter & Pause/Play Pill for Multi-Photo Albums */}
+              {allActiveImages.length > 1 ? (
+                <div className="fixed left-4 top-4 z-50 flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 shadow-lg backdrop-blur-md">
+                  <span className="text-[12px] font-bold tracking-wide text-white">
+                    {activeImageIndex + 1} / {allActiveImages.length}
+                  </span>
+                  <span className="h-3 w-px bg-white/25" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={handleImageTap}
+                    aria-label={isAutoSlideActive ? "Pause auto-slide" : "Play auto-slide"}
+                    className={`flex items-center justify-center transition-colors ${
+                      isAutoSlideActive ? "text-gold hover:text-white" : "text-white/70 hover:text-white"
+                    }`}
+                  >
+                    {isAutoSlideActive ? (
+                      <Pause className="h-3.5 w-3.5" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                    )}
+                  </button>
+                </div>
+              ) : null}
+
+              {/* Previous / Next Floating Controls */}
+              {allActiveImages.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
+                    className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:left-6"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
+                    className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:right-6"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                </>
+              ) : null}
+
+              {/* 3D Natural-Size Photo Stage (Zero black side bars, photo only) */}
+              {allActiveImages.length === 1 ? (
+                <div className="relative flex items-center justify-center">
                   <Image
-                    key={currentDisplayImage}
                     src={currentDisplayImage}
-                    alt={`${active.title[locale]} — ${activeImageIndex + 1}`}
-                    fill
-                    sizes="(min-width: 1024px) 56rem, 100vw"
-                    className="object-contain p-1 sm:p-2 transition-opacity duration-300"
-                    loading="eager"
+                    alt={active.title[locale]}
+                    width={0}
+                    height={0}
+                    sizes="90vw"
+                    unoptimized
+                    style={{ width: "auto", height: "auto" }}
+                    className="block max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl"
                     priority
                   />
+                </div>
+              ) : (
+                <div className="relative flex h-[78vh] w-full items-center justify-center">
+                  {allActiveImages.map((imgUrl, idx) => {
+                    const offset = getCircularOffset(idx, activeImageIndex, allActiveImages.length);
+                    const isVisible = Math.abs(offset) <= 2;
 
-                  {/* Clean Counter & Play/Pause Pill */}
-                  {allActiveImages.length > 1 ? (
-                    <div className="pointer-events-auto absolute left-3.5 top-3.5 z-20 flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1 backdrop-blur-md">
-                      <span className="text-[11.5px] font-bold tracking-wide text-white">
-                        {activeImageIndex + 1} / {allActiveImages.length}
-                      </span>
-                      <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleImageTap();
+                    let transformClass = "translate-x-0 scale-50 opacity-0 pointer-events-none z-0";
+                    if (offset === 0) {
+                      transformClass = "translate-x-0 scale-100 opacity-100 z-30 shadow-2xl";
+                    } else if (offset === -1) {
+                      transformClass =
+                        "-translate-x-[28%] sm:-translate-x-[52%] scale-[0.82] opacity-90 z-20 shadow-xl brightness-75 hover:brightness-95";
+                    } else if (offset === 1) {
+                      transformClass =
+                        "translate-x-[28%] sm:translate-x-[52%] scale-[0.82] opacity-90 z-20 shadow-xl brightness-75 hover:brightness-95";
+                    } else if (offset === -2) {
+                      transformClass =
+                        "hidden md:block md:-translate-x-[92%] scale-[0.65] opacity-70 z-10 shadow-lg brightness-60 hover:brightness-85";
+                    } else if (offset === 2) {
+                      transformClass =
+                        "hidden md:block md:translate-x-[92%] scale-[0.65] opacity-70 z-10 shadow-lg brightness-60 hover:brightness-85";
+                    }
+
+                    return (
+                      <div
+                        key={imgUrl + idx}
+                        aria-hidden={!isVisible}
+                        onClick={() => {
+                          if (offset === 0) {
+                            handleImageTap();
+                          } else if (isVisible) {
+                            setActiveImageIndex(idx);
+                          }
                         }}
-                        aria-label={isAutoSlideActive ? "Pause auto-slide" : "Play auto-slide"}
-                        className={`flex items-center justify-center transition-colors ${
-                          isAutoSlideActive
-                            ? "text-gold hover:text-white"
-                            : "text-white/70 hover:text-white"
-                        }`}
+                        className={`absolute flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl transition-all duration-700 ease-out select-none ${transformClass}`}
                       >
-                        {isAutoSlideActive ? (
-                          <Pause className="h-3.5 w-3.5" />
-                        ) : (
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                        )}
-                      </button>
-                    </div>
-                  ) : null}
+                        <Image
+                          src={imgUrl}
+                          alt={`${active.title[locale]} — ${idx + 1}`}
+                          width={0}
+                          height={0}
+                          sizes="82vw"
+                          unoptimized
+                          style={{ width: "auto", height: "auto" }}
+                          className="block max-h-[76vh] max-w-[82vw] sm:max-w-[70vw] rounded-2xl"
+                          priority={offset === 0}
+                        />
+                      </div>
+                    );
+                  })}
 
-                  {/* Instant Tap Feedback Icon (Pause / Play) in Center */}
+                  {/* Instant Tap Feedback Icon */}
                   {feedbackIcon ? (
-                    <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center animate-out fade-out duration-700">
+                    <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center animate-out fade-out duration-700">
                       <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-black/70 text-gold shadow-xl backdrop-blur-md">
                         {feedbackIcon === "paused" ? (
                           <Pause className="h-7 w-7" />
@@ -341,104 +438,31 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                       </div>
                     </div>
                   ) : null}
-
-                  {/* Previous / Next Arrow Controls */}
-                  {allActiveImages.length > 1 ? (
-                    <>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handlePrevImage();
-                        }}
-                        aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-                        className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold"
-                      >
-                        <ChevronLeft className="h-5 w-5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleNextImage();
-                        }}
-                        aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-                        className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold"
-                      >
-                        <ChevronRight className="h-5 w-5" />
-                      </button>
-                    </>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-forest-deep p-6 text-center">
-                  <Camera aria-hidden="true" className="h-10 w-10 text-gold/70" />
-                  <p className="bn max-w-md text-sm leading-6 text-[#cfd6cb]">
-                    {bn
-                      ? "অনুমতিপ্রাপ্ত ছবি/ভিডিও এখনো সংযুক্ত করা হয়নি।"
-                      : "An authorised image/video has not yet been attached."}
-                  </p>
                 </div>
               )}
-
-              {/* Album Thumbnail Strip */}
-              {allActiveImages.length > 1 ? (
-                <div className="flex items-center justify-center gap-2.5 overflow-x-auto border-t border-white/10 bg-[#0e1e15] px-4 py-3">
-                  {allActiveImages.map((img, idx) => (
-                    <button
-                      key={img + idx}
-                      type="button"
-                      onClick={() => {
-                        setActiveImageIndex(idx);
-                        setIsAutoSlideActive(true);
-                      }}
-                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg transition-all ${
-                        activeImageIndex === idx
-                          ? "scale-105 ring-2 ring-gold opacity-100 shadow-md"
-                          : "opacity-50 hover:opacity-90"
-                      }`}
-                    >
-                      <Image
-                        src={img}
-                        alt={`Thumbnail ${idx + 1}`}
-                        fill
-                        className="object-cover"
-                        sizes="64px"
-                      />
-                    </button>
-                  ))}
-                </div>
-              ) : null}
             </div>
-
-            {/* Bottom Details Footer */}
-            <div className="border-t border-white/10 bg-[#0b1710] px-5 py-4 sm:px-6 sm:py-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="bn-heading text-[16px] sm:text-[17px] font-bold text-white leading-snug">
-                  {active.title[locale]}
-                </p>
-                {active.sourceUrl ? (
-                  <a
-                    href={active.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11.5px] font-semibold text-gold transition-colors hover:bg-gold hover:text-forest-ink"
-                  >
-                    <span>{active.sourceLabel?.[locale] ?? (bn ? "উৎস দেখুন" : "View source")}</span>
-                    <ExternalLink aria-hidden="true" className="h-3 w-3" />
-                  </a>
-                ) : null}
-              </div>
-              {active.caption ? (
-                <p className="bn mt-2 text-[13.5px] leading-relaxed text-[#b9c2b4]">
-                  {active.caption[locale]}
-                </p>
-              ) : null}
-              <p className="mt-2.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8fa389]">
-                {formatDateShort(active.date, locale)}
+          ) : (
+            <div
+              className="relative flex w-full max-w-lg flex-col items-center justify-center gap-3 rounded-2xl bg-forest-deep p-8 text-center shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setActive(null)}
+                aria-label={dict.common.close}
+                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-forest"
+              >
+                <X aria-hidden="true" className="h-4.5 w-4.5" />
+              </button>
+              <Camera aria-hidden="true" className="h-10 w-10 text-gold/70" />
+              <p className="bn text-sm leading-6 text-[#cfd6cb]">
+                {bn
+                  ? "অনুমতিপ্রাপ্ত ছবি/ভিডিও এখনো সংযুক্ত করা হয়নি।"
+                  : "An authorised image/video has not yet been attached."}
               </p>
             </div>
-          </div>
+          )}
         </div>
       ) : null}
     </div>
