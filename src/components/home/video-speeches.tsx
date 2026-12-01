@@ -3,12 +3,28 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, ArrowRight, X, ExternalLink } from "lucide-react";
+import {
+  Play,
+  X,
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { Container } from "@/components/ui/layout";
 import { formatDateShort } from "@/lib/format";
+import { getYoutubeEmbedUrl } from "@/lib/youtube";
 import type { MediaItem } from "@/types/content";
+
+/** Compute signed shortest circular offset from current slide index. */
+function getCircularOffset(index: number, current: number, total: number): number {
+  let diff = index - current;
+  const half = Math.floor(total / 2);
+  if (diff > half) diff -= total;
+  if (diff < -half) diff += total;
+  return diff;
+}
 
 export function VideoSpeeches({
   items,
@@ -18,117 +34,202 @@ export function VideoSpeeches({
   locale: Locale;
 }) {
   const bn = locale === "bn";
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [isPaused, setIsPaused] = React.useState(false);
   const [activeVideo, setActiveVideo] = React.useState<MediaItem | null>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
 
+  const total = items.length;
+
+  const handlePrev = React.useCallback(() => {
+    if (total <= 1) return;
+    setCurrentIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  const handleNext = React.useCallback(() => {
+    if (total <= 1) return;
+    setCurrentIndex((prev) => (prev + 1) % total);
+  }, [total]);
+
+  // Automatic sequential video slide ("akter por akta video slide hoby")
   React.useEffect(() => {
-    if (activeVideo) {
-      closeRef.current?.focus();
-      const onKey = (e: KeyboardEvent) => {
-        if (e.key === "Escape") setActiveVideo(null);
-      };
-      window.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
-      return () => {
-        window.removeEventListener("keydown", onKey);
-        document.body.style.overflow = "";
-      };
-    }
+    if (total <= 1 || isPaused || activeVideo) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % total);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [total, isPaused, activeVideo]);
+
+  // Modal keyboard & scroll-lock handling
+  React.useEffect(() => {
+    if (!activeVideo) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [activeVideo]);
 
-  const displayVideos = items.slice(0, 3);
+  if (total === 0) return null;
 
   return (
-    <section className="border-t border-line bg-offwhite py-12 sm:py-16">
+    <section className="overflow-hidden border-t border-line bg-offwhite py-14 sm:py-20">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
-          <div>
-            <h2 className="bn-heading text-2xl text-forest sm:text-3xl">
-              {bn ? "বক্তৃতা, সাক্ষাৎকার ও ভিডিও" : "Speeches, Interviews & Videos"}
-            </h2>
+        {/* Centered Header with Accent Line & Dot */}
+        <div className="text-center">
+          <h2 className="bn-heading text-2xl font-bold text-forest sm:text-3xl lg:text-[34px]">
+            {bn ? "বক্তৃতা ও সাক্ষাৎকার" : "Speeches & Interviews"}
+          </h2>
+          <div className="mx-auto mt-3 flex items-center justify-center">
+            <span className="h-[2px] w-10 bg-forest/30" />
+            <span className="mx-1.5 h-2.5 w-2.5 rounded-full bg-forest" />
+            <span className="h-[2px] w-10 bg-forest/30" />
           </div>
-          <Link
-            href={localePath(locale, "/speeches")}
-            className="group inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-forest hover:text-forest-deep"
-          >
-            {bn ? "সব ভিডিও বক্তৃতা" : "View all videos"}
-            <ArrowRight
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
         </div>
 
-        {/* 3 Large Video Cards Grid */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {displayVideos.map((video) => {
-            const thumb =
-              video.imageUrl ??
-              (video.youtubeId
-                ? `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`
-                : null);
+        {/* 3D Layered Coverflow Carousel */}
+        <div
+          className="relative mx-auto mt-10 flex h-[310px] max-w-6xl items-center justify-center sm:h-[380px] lg:h-[420px]"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          {/* Left Navigation Arrow */}
+          {total > 1 ? (
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={bn ? "পূর্ববর্তী ভিডিও" : "Previous video"}
+              className="absolute left-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-forest shadow-lg transition-all hover:scale-110 hover:border-forest hover:bg-forest hover:text-white sm:left-3 sm:h-11 sm:w-11"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          ) : null}
 
-            return (
-              <div
-                key={video.id}
-                onClick={() => setActiveVideo(video)}
-                className="group flex flex-col justify-between overflow-hidden rounded-[2px] border border-line bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-forest hover:shadow-md cursor-pointer"
-              >
-                {/* Video Thumbnail with Play Button */}
-                <div className="relative aspect-video w-full overflow-hidden bg-forest-deep">
-                  {thumb ? (
-                    <Image
-                      src={thumb}
-                      alt={video.title[locale]}
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+          {/* Right Navigation Arrow */}
+          {total > 1 ? (
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={bn ? "পরবর্তী ভিডিও" : "Next video"}
+              className="absolute right-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-forest shadow-lg transition-all hover:scale-110 hover:border-forest hover:bg-forest hover:text-white sm:right-3 sm:h-11 sm:w-11"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          ) : null}
+
+          {/* Layered Slides */}
+          <div className="relative flex h-full w-full items-center justify-center">
+            {items.map((video, index) => {
+              const offset = getCircularOffset(index, currentIndex, total);
+              const absOffset = Math.abs(offset);
+              const isVisible = absOffset <= 2;
+
+              const thumb =
+                video.imageUrl ??
+                (video.youtubeId
+                  ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`
+                  : null);
+
+              // Responsive 3D coverflow positioning & layering
+              let transformClass = "translate-x-0 scale-50 opacity-0 pointer-events-none z-0";
+              if (offset === 0) {
+                transformClass =
+                  "translate-x-0 scale-100 opacity-100 z-30 shadow-2xl ring-1 ring-forest/15";
+              } else if (offset === -1) {
+                transformClass =
+                  "-translate-x-[26%] sm:-translate-x-[48%] lg:-translate-x-[56%] scale-[0.84] opacity-95 z-20 shadow-xl brightness-95 hover:brightness-100";
+              } else if (offset === 1) {
+                transformClass =
+                  "translate-x-[26%] sm:translate-x-[48%] lg:translate-x-[56%] scale-[0.84] opacity-95 z-20 shadow-xl brightness-95 hover:brightness-100";
+              } else if (offset === -2) {
+                transformClass =
+                  "hidden md:block md:-translate-x-[86%] lg:-translate-x-[102%] scale-[0.68] opacity-85 z-10 shadow-lg brightness-90 hover:brightness-100";
+              } else if (offset === 2) {
+                transformClass =
+                  "hidden md:block md:translate-x-[86%] lg:translate-x-[102%] scale-[0.68] opacity-85 z-10 shadow-lg brightness-90 hover:brightness-100";
+              }
+
+              return (
+                <div
+                  key={video.id}
+                  aria-hidden={!isVisible}
+                  onClick={() => {
+                    if (offset === 0) {
+                      setActiveVideo(video);
+                    } else if (isVisible) {
+                      setCurrentIndex(index);
+                    }
+                  }}
+                  className={`absolute w-[285px] sm:w-[420px] md:w-[490px] lg:w-[540px] cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-700 ease-out ${transformClass}`}
+                >
+                  {/* 16:9 Video Thumbnail */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-forest-deep">
+                    {thumb ? (
+                      <Image
+                        src={thumb}
+                        alt={video.title[locale]}
+                        fill
+                        sizes="(min-width: 1024px) 540px, (min-width: 640px) 420px, 285px"
+                        className="object-cover"
+                        priority={offset === 0}
+                      />
+                    ) : null}
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-0 transition-colors ${
+                        offset === 0 ? "bg-black/20 hover:bg-black/10" : "bg-black/35"
+                      }`}
                     />
-                  ) : null}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-forest-ink/30 transition-colors group-hover:bg-forest-ink/15"
-                  />
 
-                  {/* Center Play Button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-13 w-13 items-center justify-center rounded-full bg-gold/90 text-forest-ink shadow-lg transition-transform duration-300 group-hover:scale-115 group-hover:bg-gold">
-                      <Play className="h-5 w-5 fill-forest-ink pl-0.5" />
-                    </span>
+                    {/* Center Play Button */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span
+                        className={`flex items-center justify-center rounded-full bg-gold/95 text-forest-ink shadow-lg transition-transform duration-300 ${
+                          offset === 0
+                            ? "h-12 w-12 sm:h-14 sm:w-14 hover:scale-110"
+                            : "h-10 w-10 opacity-85"
+                        }`}
+                      >
+                        <Play className="h-5 w-5 fill-forest-ink pl-0.5" />
+                      </span>
+                    </div>
+
+                    {/* Source / Channel Tag */}
+                    {video.sourceLabel ? (
+                      <span className="absolute bottom-2.5 right-2.5 rounded-[3px] bg-forest-ink/85 px-2 py-0.5 text-[10.5px] font-semibold text-gold backdrop-blur-xs">
+                        {video.sourceLabel[locale]}
+                      </span>
+                    ) : null}
                   </div>
 
-                  {/* Channel / Source Tag */}
-                  {video.sourceLabel ? (
-                    <span className="absolute bottom-2.5 right-2.5 rounded-[2px] bg-forest-ink/80 px-2 py-0.5 text-[10.5px] font-semibold text-gold backdrop-blur-xs">
-                      {video.sourceLabel[locale]}
-                    </span>
-                  ) : null}
-                </div>
-
-                {/* Video Content */}
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  {/* Card Caption Strip */}
+                  <div className="p-3.5 sm:p-4">
+                    <span className="text-[10.5px] font-semibold uppercase tracking-wider text-muted">
                       {formatDateShort(video.date, locale)}
                     </span>
-                    <h3 className="bn-heading mt-1.5 text-[16px] font-semibold leading-snug text-charcoal group-hover:text-forest">
+                    <h3 className="bn-heading mt-1 line-clamp-2 text-[14px] font-bold leading-snug text-charcoal sm:text-[16px]">
                       {video.title[locale]}
                     </h3>
                   </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-forest">
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      {bn ? "ভিডিও দেখুন" : "Watch Video"}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-forest" />
-                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Centered Bottom Pill CTA Button ("আরও দেখুন" / "View More") */}
+        <div className="mt-8 text-center">
+          <Link
+            href={localePath(locale, "/speeches")}
+            className="inline-flex items-center justify-center rounded-full bg-forest px-8 py-2.5 text-[13.5px] font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-forest-deep"
+          >
+            {bn ? "আরও দেখুন" : "View More"}
+          </Link>
         </div>
       </Container>
 
@@ -157,9 +258,7 @@ export function VideoSpeeches({
 
             <div className="aspect-video w-full overflow-hidden rounded-[2px]">
               <iframe
-                src={`https://www.youtube.com/embed/${encodeURIComponent(
-                  activeVideo.youtubeId
-                )}?rel=0&autoplay=1`}
+                src={getYoutubeEmbedUrl(activeVideo.youtubeId, activeVideo.sourceUrl, true)}
                 title={activeVideo.title[locale]}
                 className="h-full w-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
