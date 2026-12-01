@@ -75,11 +75,7 @@ function MediaCardItem({ item, locale, bn, onOpen }: MediaCardItemProps) {
       ) : null}
 
       <span className="relative z-10 flex items-center justify-end">
-        {item.youtubeId ? (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/90 text-forest-ink shadow-sm transition-transform group-hover:scale-110">
-            <Play aria-hidden="true" className="h-4 w-4 fill-forest-ink" />
-          </span>
-        ) : isAlbum ? (
+        {isAlbum ? (
           <span className="rounded-[2px] bg-forest-ink/85 px-2 py-0.5 text-[11px] font-bold text-gold shadow-xs backdrop-blur-xs">
             {isHovered ? `${hoverIndex + 1}/${photoCount}` : `${photoCount} ${bn ? "ছবি" : "Photos"}`}
           </span>
