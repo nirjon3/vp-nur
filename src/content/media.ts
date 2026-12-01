@@ -6,6 +6,32 @@ import type { MediaItem } from "@/types/content";
  */
 export const mediaItems: MediaItem[] = [
   {
+    id: "album-global-diaspora-summit-2026",
+    kind: "event",
+    title: {
+      bn: "গ্লোবাল ডায়াস্পোরা সামিট ২০২৬ — তিবলিসি, জর্জিয়া",
+      en: "Global Diaspora Summit 2026 — Tbilisi, Georgia",
+    },
+    imageUrl: "/images/tbilisi-summit-1.jpg",
+    images: [
+      "/images/tbilisi-summit-1.jpg",
+      "/images/tbilisi-summit-2.jpg",
+      "/images/tbilisi-summit-3.jpg",
+      "/images/tbilisi-summit-4.jpg",
+      "/images/tbilisi-summit-5.jpg",
+      "/images/tbilisi-summit-6.jpg",
+    ],
+    date: "2026-12-01",
+    caption: {
+      bn: "‘প্রতিশ্রুতি থেকে কর্মে রূপান্তর: টেকসই উন্নয়ন ও সহনশীলতা অর্জন’ প্রতিপাদ্যে জর্জিয়ার তিবলিসিতে Global Diaspora Summit 2026-এর প্রথম দিনে বাংলাদেশের প্রতিনিধি হিসেবে প্রতিমন্ত্রী মোঃ নুরুল হক নুর, এমপি।",
+      en: "State Minister Md. Nurul Haque Nur, MP representing Bangladesh on Day 1 of Global Diaspora Summit 2026 in Tbilisi, Georgia.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.facebook.com/share/p/18qdtegUX3/",
+    sourceLabel: { bn: "ফেসবুক পোস্ট", en: "Facebook Post" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "album-brazil-embassy-independence-day",
     kind: "event",
     title: {

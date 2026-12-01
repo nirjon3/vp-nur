@@ -7,6 +7,39 @@ import type { PublicEvent } from "@/types/content";
  */
 export const events: PublicEvent[] = [
   {
+    id: "global-diaspora-summit-tbilisi-2026",
+    title: {
+      bn: "গ্লোবাল ডায়াস্পোরা সামিট ২০২৬ (Global Diaspora Summit 2026) — তিবলিসি, জর্জিয়া",
+      en: "Global Diaspora Summit 2026 — Tbilisi, Georgia",
+    },
+    date: "2026-12-01T10:00:00+06:00",
+    location: {
+      bn: "তিবলিসি, জর্জিয়া",
+      en: "Tbilisi, Georgia",
+    },
+    description: {
+      bn: "‘প্রতিশ্রুতি থেকে কর্মে রূপান্তর: টেকসই উন্নয়ন ও সহনশীলতা অর্জন’ (From Commitment to Action: Delivering Sustainable Development and Resilience) শীর্ষক প্রতিপাদ্যকে সামনে রেখে জর্জিয়ার তিবলিসিতে চলমান Global Diaspora Summit 2026-এর প্রথম দিনে বাংলাদেশের প্রতিনিধি হিসেবে উপস্থিত ছিলেন গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান প্রতিমন্ত্রী মোঃ নুরুল হক নুর, এমপি।",
+      en: "On the opening day of the Global Diaspora Summit 2026 in Tbilisi, Georgia — themed 'From Commitment to Action: Delivering Sustainable Development and Resilience' — State Minister for Expatriates' Welfare & Overseas Employment Md. Nurul Haque Nur, MP represented Bangladesh.",
+    },
+    category: {
+      bn: "আন্তর্জাতিক সম্মেলন",
+      en: "International Summit",
+    },
+    status: "past",
+    images: [
+      "/images/tbilisi-summit-1.jpg",
+      "/images/tbilisi-summit-2.jpg",
+      "/images/tbilisi-summit-3.jpg",
+      "/images/tbilisi-summit-4.jpg",
+      "/images/tbilisi-summit-5.jpg",
+      "/images/tbilisi-summit-6.jpg",
+    ],
+    verification: "verified",
+    sourceUrl: "https://www.facebook.com/share/p/18qdtegUX3/",
+    sourceLabel: { bn: "অফিশিয়াল ফেসবুক পোস্ট", en: "Official Facebook Post" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "upcoming-galachipa-hearing",
     title: {
       bn: "পটুয়াখালী-৩ আসন (গালাচিপা ও দশমিনা) গণশুনানি ও সরাসরি মতবিনিময়",

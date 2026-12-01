@@ -100,6 +100,7 @@ export interface PublicEvent extends Verifiable {
   description: LocalText;
   status: EventStatus;
   category?: LocalText;
+  images?: string[];
 }
 
 export interface Publication extends Verifiable {

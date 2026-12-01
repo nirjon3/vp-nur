@@ -74,6 +74,17 @@ function MediaCardItem({ item, locale, bn, onOpen }: MediaCardItemProps) {
         </>
       ) : null}
 
+      {item.youtubeId ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+        >
+          <span className="flex h-13 w-13 items-center justify-center rounded-full bg-forest text-white shadow-lg ring-2 ring-gold transition-transform duration-300 group-hover:scale-110">
+            <Play className="ml-0.5 h-5 w-5 fill-current" />
+          </span>
+        </div>
+      ) : null}
+
       <span className="relative z-10 flex items-center justify-end">
         {isAlbum ? (
           <span className="rounded-[2px] bg-forest-ink/85 px-2 py-0.5 text-[11px] font-bold text-gold shadow-xs backdrop-blur-xs">

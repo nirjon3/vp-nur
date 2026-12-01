@@ -66,22 +66,33 @@ export async function getLiveEvents(): Promise<PublicEvent[]> {
       });
       if (!res.docs || res.docs.length === 0) return defaultEvents;
 
-      return res.docs.map((item: unknown): PublicEvent => {
+      const defaultById = new Map(defaultEvents.map((e) => [e.id, e]));
+      const liveEvents = res.docs.map((item: unknown): PublicEvent => {
         const doc = item as PayloadDoc;
+        const id = String(doc.slug ?? "");
         const dateStr = String(doc.date ?? "");
         const verification = doc.verification as { status?: "pending" | "verified" } | undefined;
+        const fallback = defaultById.get(id);
         return {
-          id: String(doc.slug ?? ""),
+          id,
           title: doc.title as LocalText,
           date: dateStr,
           endDate: doc.endDate ? String(doc.endDate) : undefined,
           location: doc.location as LocalText,
           description: doc.description as LocalText,
-          status: new Date(dateStr) > new Date() ? "upcoming" : "past",
+          status: fallback?.status ?? (new Date(dateStr) > new Date() ? "upcoming" : "past"),
+          category: fallback?.category,
+          images: fallback?.images,
+          sourceUrl: fallback?.sourceUrl,
+          sourceLabel: fallback?.sourceLabel,
           verification: verification?.status ?? "verified",
           updatedAt: doc.updatedAt ? String(doc.updatedAt) : undefined,
         };
       });
+
+      const liveIds = new Set(liveEvents.map((e) => e.id));
+      const missingDefaults = defaultEvents.filter((e) => !liveIds.has(e.id));
+      return [...missingDefaults, ...liveEvents];
     } catch {
       return defaultEvents;
     }
