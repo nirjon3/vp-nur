@@ -77,6 +77,24 @@ export const speeches: Speech[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "speech-expatriates-parliament-news24-2026",
+    date: "2026-06-10",
+    subject: {
+      bn: "সংসদ অধিবেশন ও প্রবাসী কল্যাণ",
+      en: "Parliament session and expatriate welfare",
+    },
+    title: {
+      bn: "প্রবাসীদের নিয়ে সংসদে যা বললেন প্রবাসী কল্যাণ প্রতিমন্ত্রী মোঃ নুরুল হক নুর — নিউজ২৪",
+      en: "Expatriates' Welfare State Minister Md. Nurul Haque Nur in Parliament — NEWS24",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=T5jglGYCGpM",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=T5jglGYCGpM",
+    sourceLabel: { bn: "নিউজ২৪", en: "NEWS24" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "speech-parliament-address-2026",
     date: "2026-07-14",
     subject: {

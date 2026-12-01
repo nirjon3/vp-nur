@@ -134,4 +134,30 @@ export const parliamentActivities: ParliamentActivity[] = [
     verification: "verified",
     updatedAt: "2026-12-01",
   },
+  {
+    slug: "speech-expatriates-parliament-news24-2026",
+    date: "2026-06-10",
+    category: "speech",
+    title: {
+      bn: "প্রবাসীদের নিয়ে সংসদে যা বললেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর",
+      en: "Expatriates' Welfare State Minister Md. Nurul Haque Nur's Parliamentary Speech — NEWS24",
+    },
+    excerpt: {
+      bn: "জাতীয় সংসদ অধিবেশনে প্রবাসী কর্মীদের অধিকার, কল্যাণ ও বৈদেশিক কর্মসংস্থান নীতি নিয়ে প্রবাসী কল্যাণ প্রতিমন্ত্রী মোঃ নুরুল হক নুরের বক্তব্য।",
+      en: "Address in the National Parliament session by State Minister for Expatriates' Welfare Md. Nurul Haque Nur on migrant worker welfare and policy.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের অধিবেশনে প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়ের মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর প্রবাসীদের সার্বিক কল্যাণ, রেমিট্যান্স সুরক্ষা এবং অভিবাসন সেবার মানোন্নয়নে সরকারের গৃহীত উদ্যোগ তুলে ধরেন।",
+        en: "Speaking during the parliamentary session, State Minister for Expatriates' Welfare & Overseas Employment Md. Nurul Haque Nur presented government initiatives for migrant worker welfare, remittance protection, and improving overseas employment services.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "T5jglGYCGpM",
+    videoUrl: "https://www.youtube.com/watch?v=T5jglGYCGpM",
+    sourceUrl: "https://www.youtube.com/watch?v=T5jglGYCGpM",
+    sourceLabel: { bn: "নিউজ২৪", en: "NEWS24" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
 ];

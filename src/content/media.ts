@@ -214,6 +214,25 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "video-speech-expatriates-news24",
+    kind: "speech",
+    title: {
+      bn: "প্রবাসীদের নিয়ে সংসদে যা বললেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — নিউজ২৪",
+      en: "Expatriates' Welfare State Minister Md. Nurul Haque Nur in Parliament — NEWS24",
+    },
+    youtubeId: "T5jglGYCGpM",
+    imageUrl: "/images/videos/speech-t5jglg.jpg",
+    date: "2026-06-10",
+    caption: {
+      bn: "জাতীয় সংসদ অধিবেশনে প্রবাসীদের কল্যাণ ও সেবা নিয়ে প্রবাসী কল্যাণ প্রতিমন্ত্রীর বক্তব্য।",
+      en: "Parliamentary session speech by the State Minister on expatriate welfare and services.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=T5jglGYCGpM",
+    sourceLabel: { bn: "নিউজ২৪", en: "NEWS24" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-parliament-speech-debate",
     kind: "speech",
     title: {
