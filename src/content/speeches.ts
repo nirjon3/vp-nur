@@ -23,6 +23,24 @@ export const speeches: Speech[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "speech-parliament-address-2026",
+    date: "2026-07-14",
+    subject: {
+      bn: "সংসদীয় বক্তব্য ও জাতীয় নীতি",
+      en: "Parliamentary speech and national policy",
+    },
+    title: {
+      bn: "সংসদে মনোমুগ্ধকর বক্তব্য দিলেন মোঃ নুরুল হক (ভিপি নুর) — এনটিভি নিউজ",
+      en: "Parliamentary Address by Md. Nurul Haque (VP Nur) — NTV News",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=C7pnRF_LtyU",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=C7pnRF_LtyU",
+    sourceLabel: { bn: "এনটিভি নিউজ", en: "NTV News" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "speech-ntv-cooperation-reforms-2026",
     date: "2026-04-29",
     subject: {

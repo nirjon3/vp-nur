@@ -49,6 +49,32 @@ export const parliamentActivities: ParliamentActivity[] = [
     updatedAt: "2026-11-17",
   },
   {
+    slug: "speech-parliament-address-2026",
+    date: "2026-07-14",
+    category: "speech",
+    title: {
+      bn: "সংসদে মনোমুগ্ধকর বক্তব্য দিলেন মোঃ নুরুল হক (ভিপি নুর)",
+      en: "Parliamentary Address by Md. Nurul Haque (VP Nur) — NTV News",
+    },
+    excerpt: {
+      bn: "জাতীয় সংসদের অধিবেশনে জনস্বার্থ, জাতীয় নীতি ও উন্নয়নমূলক বিষয়ে মোঃ নুরুল হক, এমপি (ভিপি নুর)–এর সংসদীয় বক্তব্য।",
+      en: "Parliamentary address by Md. Nurul Haque, MP (VP Nur) on national policy and public welfare matters in the National Parliament.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের অধিবেশনে বক্তব্য প্রদানকালে মোঃ নুরুল হক, এমপি (ভিপি নুর) জনগণের অধিকার, প্রবাসী ও সাধারণ মানুষের কল্যাণ এবং জাতীয় উন্নয়ন অগ্রাধিকারগুলো সংসদে তুলে ধরেন।",
+        en: "Delivering his address in the National Parliament, Md. Nurul Haque, MP (VP Nur) highlighted citizen rights, migrant and public welfare, and national development priorities.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "C7pnRF_LtyU",
+    videoUrl: "https://www.youtube.com/watch?v=C7pnRF_LtyU",
+    sourceUrl: "https://www.youtube.com/watch?v=C7pnRF_LtyU",
+    sourceLabel: { bn: "এনটিভি নিউজ", en: "NTV News" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
+  {
     slug: "speech-coastal-embankment",
     date: "2026-10-08",
     category: "speech",

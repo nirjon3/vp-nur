@@ -157,6 +157,25 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "video-parliament-speech-debate",
+    kind: "speech",
+    title: {
+      bn: "সংসদে মনোমুগ্ধকর বক্তব্য দিলেন মোঃ নুরুল হক (ভিপি নুর) — এনটিভি নিউজ",
+      en: "Parliamentary Address by Md. Nurul Haque (VP Nur) — NTV News",
+    },
+    youtubeId: "C7pnRF_LtyU",
+    imageUrl: "/images/videos/parliament-speech-debate.jpg",
+    date: "2026-07-14",
+    caption: {
+      bn: "জাতীয় সংসদের অধিবেশনে জনস্বার্থ ও উন্নয়নমূলক বিষয়ে মোঃ নুরুল হক, এমপি (ভিপি নুর)–এর সংসদীয় বক্তব্য।",
+      en: "Parliamentary floor address by Md. Nurul Haque, MP (VP Nur) on public welfare and national development.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=C7pnRF_LtyU",
+    sourceLabel: { bn: "এনটিভি নিউজ", en: "NTV News" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-patuakhali-speech",
     kind: "speech",
     title: {
