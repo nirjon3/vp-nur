@@ -37,7 +37,7 @@ const bn = {
     privacy: "গোপনীয়তা নীতি",
     terms: "ব্যবহারের শর্তাবলি",
     rights: "সর্বস্বত্ব সংরক্ষিত",
-    ownership: "মালিকানা ও সম্পাদনা: ওয়েবসাইট টিম, নুরুল হক নুর",
+    ownership: "ডিজাইন ও ডেভেলপমেন্ট:",
   },
   common: {
     readMore: "বিস্তারিত পড়ুন",
@@ -135,7 +135,7 @@ const en: Dictionary = {
     privacy: "Privacy policy",
     terms: "Terms of use",
     rights: "All rights reserved",
-    ownership: "Ownership & editorship: Website team, Nurul Haque Nur",
+    ownership: "Developed by",
   },
   common: {
     readMore: "Read more",

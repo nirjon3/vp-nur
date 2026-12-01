@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Container } from "@/components/ui/layout";
 import { RequestForm } from "@/components/forms/request-form";
 import { contactInfo } from "@/content/contact";
+import { SocialLogoIcon } from "@/components/shared/social-icons";
 
 export async function generateMetadata({
   params,
@@ -148,7 +149,7 @@ export default async function ContactPage({
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
                   {bn ? "সামাজিক মাধ্যম" : "Social profiles"}
                 </p>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex items-center gap-3">
                   {contactInfo.socials.map((s) =>
                     s.url ? (
                       <a
@@ -156,18 +157,13 @@ export default async function ContactPage({
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer me"
-                        className="rounded-[2px] border border-line-strong px-3 py-1.5 text-[12px] font-semibold text-body hover:border-forest hover:text-forest"
+                        aria-label={s.label}
+                        title={s.label}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong bg-white text-forest shadow-2xs transition-all hover:border-forest hover:bg-forest hover:text-white"
                       >
-                        {s.label}
+                        <SocialLogoIcon id={s.id} className="h-4.5 w-4.5" />
                       </a>
-                    ) : (
-                      <span
-                        key={s.id}
-                        className="rounded-[2px] border border-line px-3 py-1.5 text-[12px] font-medium text-muted"
-                      >
-                        {s.label}
-                      </span>
-                    ),
+                    ) : null,
                   )}
                 </div>
               </div>

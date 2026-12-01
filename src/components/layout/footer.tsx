@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, type Locale } from "@/i18n/config";
 import { contactInfo } from "@/content/contact";
+import { SocialLogoIcon } from "@/components/shared/social-icons";
 
 export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -35,9 +37,16 @@ export function Footer({ locale }: { locale: Locale }) {
             >
               <span
                 aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-gold font-bengali text-[22px] font-semibold text-forest-ink"
+                className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-gold/70 bg-forest shadow-xs"
               >
-                {locale === "bn" ? "ন" : "N"}
+                <Image
+                  src="/images/nur-nav-icon.jpg"
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-cover object-center"
+                  unoptimized
+                />
               </span>
               <span className="leading-tight">
                 <span className="bn-heading block text-base text-white">{dict.site.name}</span>
@@ -111,7 +120,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   </a>
                 </p>
               ) : null}
-              <div className="mt-3 flex gap-3 text-[12px]">
+              <div className="mt-4 flex items-center gap-3">
                 {contactInfo.socials.map((s) =>
                   s.url ? (
                     <a
@@ -119,9 +128,11 @@ export function Footer({ locale }: { locale: Locale }) {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer me"
-                      className="rounded-[2px] border border-white/15 px-2 py-1 hover:border-gold hover:text-gold"
+                      aria-label={s.label}
+                      title={s.label}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all hover:border-gold hover:bg-gold hover:text-forest-ink"
                     >
-                      {s.label}
+                      <SocialLogoIcon id={s.id} className="h-4 w-4" />
                     </a>
                   ) : null,
                 )}
@@ -147,7 +158,17 @@ export function Footer({ locale }: { locale: Locale }) {
             <Link href={localePath(locale, "/terms")} className="hover:text-white hover:underline">
               {dict.footer.terms}
             </Link>
-            <span className="hidden sm:inline">{dict.footer.ownership}</span>
+            <a
+              href="https://abdul-ahad-nirjon-sable-six-18.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              {dict.footer.ownership}{" "}
+              <span className="font-semibold text-gold underline decoration-gold/50 underline-offset-4">
+                Abdul Ahad
+              </span>
+            </a>
           </div>
         </div>
       </div>

@@ -1,9 +1,4 @@
 import Link from "next/link";
-import {
-  FileText,
-  Search,
-  CheckCircle2,
-} from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { Container } from "@/components/ui/layout";
@@ -43,22 +38,6 @@ export function ServicesBand({ locale }: { locale: Locale }) {
                 ? "পটুয়াখালী-৩ আসন ও দেশের যেকোনো নাগরিক সমস্যা, দাবি বা আবেদন সরাসরি নেতার দপ্তরে পাঠাতে পারেন।"
                 : "Submit constituency concerns, grievances, or community needs directly to the MP's office."}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-medium text-[#cfd6cb]">
-              <span className="flex items-center gap-1.5">
-                <FileText className="h-3.5 w-3.5 text-gold" />
-                {bn ? "সহজ ফর্ম পূরণ" : "Easy Intake"}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <Search className="h-3.5 w-3.5 text-gold" />
-                {bn ? "অনলাইন ট্র্যাকিং" : "Track Progress"}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-gold" />
-                {bn ? "দাপ্তরিক পর্যালোচনা" : "Official Review"}
-              </span>
-            </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
             <Link

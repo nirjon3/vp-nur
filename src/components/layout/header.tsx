@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, type Locale } from "@/i18n/config";
@@ -49,9 +50,17 @@ export function Header({ locale }: { locale: Locale }) {
         >
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] bg-forest font-bengali text-[22px] font-semibold leading-none text-white shadow-2xs"
+            className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-forest/25 bg-forest shadow-xs"
           >
-            {locale === "bn" ? "ন" : "N"}
+            <Image
+              src="/images/nur-nav-icon.jpg"
+              alt=""
+              fill
+              sizes="44px"
+              className="object-cover object-center"
+              priority
+              unoptimized
+            />
           </span>
           <span className="min-w-0 leading-tight">
             <span className="bn-heading block truncate text-[15px] text-forest sm:text-base">

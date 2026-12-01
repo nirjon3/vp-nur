@@ -28,23 +28,28 @@ export const contactInfo: ContactInfo = {
   socials: [
     {
       id: "facebook",
-      label: "Official Facebook Page",
-      url: "https://www.facebook.com/nurulhaquenur.official",
+      label: "Facebook",
+      url: "https://www.facebook.com/ducsuvpnur",
     },
     {
       id: "youtube",
-      label: "Official YouTube Channel",
-      url: "https://www.youtube.com/@NurulHaqueNurOfficial",
+      label: "YouTube",
+      url: "https://www.youtube.com/@vpnurulhaquenur",
     },
     {
       id: "x",
       label: "X (Twitter)",
-      url: "https://twitter.com/vp_nur",
+      url: "https://x.com/NurulHaqueNur2?t=f8wBv3T9zE0Ev42jpopCoQ&s=09",
     },
     {
-      id: "wikimedia",
-      label: "Wikimedia Commons Archive",
-      url: "https://commons.wikimedia.org/wiki/Nurul_Haque_Nur",
+      id: "instagram",
+      label: "Instagram",
+      url: "https://www.instagram.com/nurul.haque_nur?igsh=MTZxenNqamlyNWRsdg%3D%3D",
+    },
+    {
+      id: "wikipedia",
+      label: "Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Nurul_Haque_Nur",
     },
   ],
 };
