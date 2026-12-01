@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MapPin, Phone, Mail, Clock, ShieldCheck } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ShieldCheck,
+  Navigation,
+  ExternalLink,
+} from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { isLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -127,14 +135,38 @@ export default async function ContactPage({
               </ul>
 
               {contactInfo.mapEmbedUrl ? (
-                <div className="mt-6 overflow-hidden rounded-[2px] border border-line">
+                <div className="group relative mt-6 overflow-hidden rounded-[2px] border border-line">
                   <iframe
                     title={bn ? "অফিসের মানচিত্র" : "Office map"}
                     src={contactInfo.mapEmbedUrl}
-                    className="h-56 w-full border-0"
+                    tabIndex={-1}
+                    className="pointer-events-none h-56 w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+                  {contactInfo.mapLink ? (
+                    <a
+                      href={contactInfo.mapLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={
+                        bn
+                          ? "Google Maps-এ সরাসরি লোকেশন খুলুন ও দিকনির্দেশনা নিন"
+                          : "Open location directly in Google Maps for directions"
+                      }
+                      className="absolute inset-0 z-10 flex items-end justify-end p-3 transition-colors group-hover:bg-forest-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest"
+                    >
+                      <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-forest/20 bg-white/95 px-3 py-1.5 text-[12px] font-bold text-forest shadow-md backdrop-blur-xs transition-all group-hover:border-forest group-hover:bg-forest group-hover:text-white">
+                        <Navigation aria-hidden="true" className="h-3.5 w-3.5" />
+                        <span>
+                          {bn
+                            ? "Google Maps-এ খুলুন ও দিকনির্দেশনা"
+                            : "Open in Maps · Directions"}
+                        </span>
+                        <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                      </span>
+                    </a>
+                  ) : null}
                 </div>
               ) : (
                 <p className="mt-6 flex items-start gap-3 rounded-[2px] border border-dashed border-line-strong bg-offwhite p-4 text-[12.5px] leading-6 text-muted">

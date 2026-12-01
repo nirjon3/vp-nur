@@ -23,8 +23,8 @@ export const contactInfo: ContactInfo = {
     en: "Sunday to Thursday: 9:00 AM — 5:00 PM (Closed on public holidays)",
   },
   mapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.197992791834!2d90.4005828!3d23.7403214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b893cb691b15%3A0x6b876fc6d691168f!2sProbashi%20Kalyan%20Bhaban!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd",
-  mapLink: "https://maps.google.com/?q=Probashi+Kalyan+Bhaban+Dhaka",
+    "https://www.google.com/maps?q=Probashi+Kallyan+Bhaban,+71-72,+Eskaton+Garden,+Old+Elephant+Rd,+Dhaka+1000&ll=23.7448206,90.4016953&z=17&output=embed",
+  mapLink: "https://maps.app.goo.gl/JHGKm7AMUgGxeA487",
   socials: [
     {
       id: "facebook",
