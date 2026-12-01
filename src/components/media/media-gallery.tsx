@@ -256,7 +256,7 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
           onClick={() => setActive(null)}
         >
           <div
-            className="relative flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-[2px] bg-forest-ink shadow-2xl"
+            className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1710] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -265,9 +265,9 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
               type="button"
               onClick={() => setActive(null)}
               aria-label={dict.common.close}
-              className="absolute right-3 top-3 z-30 flex h-10 w-10 items-center justify-center rounded-[2px] bg-forest-ink/80 text-white backdrop-blur-xs hover:bg-forest-ink transition-colors"
+              className="absolute right-3.5 top-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
             >
-              <X aria-hidden="true" className="h-5 w-5" />
+              <X aria-hidden="true" className="h-4.5 w-4.5" />
             </button>
 
             {/* Media Canvas */}
@@ -285,7 +285,7 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
               ) : currentDisplayImage ? (
                 <div
                   onClick={handleImageTap}
-                  className={`relative aspect-[4/3] sm:aspect-[16/10] max-h-[65vh] w-full overflow-hidden bg-black flex items-center justify-center ${
+                  className={`relative aspect-[4/3] sm:aspect-[16/10] max-h-[62vh] w-full overflow-hidden bg-gradient-to-b from-black via-[#060c08] to-black flex items-center justify-center ${
                     allActiveImages.length > 1 ? "cursor-pointer select-none" : ""
                   }`}
                 >
@@ -295,17 +295,18 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                     alt={`${active.title[locale]} — ${activeImageIndex + 1}`}
                     fill
                     sizes="(min-width: 1024px) 56rem, 100vw"
-                    className="object-contain transition-opacity duration-300"
+                    className="object-contain p-1 sm:p-2 transition-opacity duration-300"
                     loading="eager"
                     priority
                   />
 
-                  {/* Clean, Non-Intrusive Counter & Tiny Status Icon */}
+                  {/* Clean Counter & Play/Pause Pill */}
                   {allActiveImages.length > 1 ? (
-                    <div className="absolute left-3 top-3 z-20 flex items-center gap-1.5 pointer-events-auto">
-                      <span className="rounded-[2px] bg-forest-ink/80 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-xs">
+                    <div className="pointer-events-auto absolute left-3.5 top-3.5 z-20 flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1 backdrop-blur-md">
+                      <span className="text-[11.5px] font-bold tracking-wide text-white">
                         {activeImageIndex + 1} / {allActiveImages.length}
                       </span>
+                      <span className="h-3 w-px bg-white/20" aria-hidden="true" />
                       <button
                         type="button"
                         onClick={(e) => {
@@ -313,42 +314,29 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                           handleImageTap();
                         }}
                         aria-label={isAutoSlideActive ? "Pause auto-slide" : "Play auto-slide"}
-                        className={`flex h-6 w-6 items-center justify-center rounded-[2px] shadow-xs backdrop-blur-xs transition-colors ${
+                        className={`flex items-center justify-center transition-colors ${
                           isAutoSlideActive
-                            ? "bg-forest-ink/80 text-gold hover:text-white"
-                            : "bg-forest-ink/80 text-white/60 hover:text-white"
+                            ? "text-gold hover:text-white"
+                            : "text-white/70 hover:text-white"
                         }`}
                       >
                         {isAutoSlideActive ? (
-                          <Pause className="h-3 w-3" />
+                          <Pause className="h-3.5 w-3.5" />
                         ) : (
-                          <Play className="h-3 w-3 fill-current" />
+                          <Play className="h-3.5 w-3.5 fill-current" />
                         )}
                       </button>
                     </div>
                   ) : null}
 
-                  {/* Top 3-Second Progress Bar */}
-                  {allActiveImages.length > 1 && isAutoSlideActive ? (
-                    <div className="absolute top-0 left-0 right-0 h-0.5 bg-white/20 z-30 overflow-hidden">
-                      <div
-                        key={activeImageIndex}
-                        className="h-full bg-gold"
-                        style={{
-                          animation: "slideProgress 3000ms linear",
-                        }}
-                      />
-                    </div>
-                  ) : null}
-
                   {/* Instant Tap Feedback Icon (Pause / Play) in Center */}
                   {feedbackIcon ? (
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-30 animate-out fade-out duration-700">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-forest-ink/75 text-gold shadow-xl backdrop-blur-xs">
+                    <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center animate-out fade-out duration-700">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-black/70 text-gold shadow-xl backdrop-blur-md">
                         {feedbackIcon === "paused" ? (
-                          <Pause className="h-8 w-8" />
+                          <Pause className="h-7 w-7" />
                         ) : (
-                          <Play className="h-8 w-8 fill-current ml-0.5" />
+                          <Play className="ml-0.5 h-7 w-7 fill-current" />
                         )}
                       </div>
                     </div>
@@ -364,9 +352,9 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                           handlePrevImage();
                         }}
                         aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-                        className="absolute left-2.5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-forest-ink/75 text-white shadow-md backdrop-blur-xs hover:bg-forest hover:text-gold transition-colors"
+                        className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold"
                       >
-                        <ChevronLeft className="h-6 w-6" />
+                        <ChevronLeft className="h-5 w-5" />
                       </button>
                       <button
                         type="button"
@@ -375,15 +363,15 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                           handleNextImage();
                         }}
                         aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-                        className="absolute right-2.5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-forest-ink/75 text-white shadow-md backdrop-blur-xs hover:bg-forest hover:text-gold transition-colors"
+                        className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold"
                       >
-                        <ChevronRight className="h-6 w-6" />
+                        <ChevronRight className="h-5 w-5" />
                       </button>
                     </>
                   ) : null}
                 </div>
               ) : (
-                <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[2px] bg-forest-deep p-6 text-center">
+                <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-forest-deep p-6 text-center">
                   <Camera aria-hidden="true" className="h-10 w-10 text-gold/70" />
                   <p className="bn max-w-md text-sm leading-6 text-[#cfd6cb]">
                     {bn
@@ -395,7 +383,7 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
 
               {/* Album Thumbnail Strip */}
               {allActiveImages.length > 1 ? (
-                <div className="flex items-center justify-center gap-2 overflow-x-auto border-t border-forest-deep/80 bg-forest-ink/90 p-2">
+                <div className="flex items-center justify-center gap-2.5 overflow-x-auto border-t border-white/10 bg-[#0e1e15] px-4 py-3">
                   {allActiveImages.map((img, idx) => (
                     <button
                       key={img + idx}
@@ -404,10 +392,10 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                         setActiveImageIndex(idx);
                         setIsAutoSlideActive(true);
                       }}
-                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-[2px] border-2 transition-all ${
+                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg transition-all ${
                         activeImageIndex === idx
-                          ? "border-gold scale-105 shadow-sm"
-                          : "border-transparent opacity-50 hover:opacity-100"
+                          ? "scale-105 ring-2 ring-gold opacity-100 shadow-md"
+                          : "opacity-50 hover:opacity-90"
                       }`}
                     >
                       <Image
@@ -424,25 +412,29 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
             </div>
 
             {/* Bottom Details Footer */}
-            <div className="p-4 sm:p-5 bg-forest-ink">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="bn-heading text-base font-bold text-white">{active.title[locale]}</p>
+            <div className="border-t border-white/10 bg-[#0b1710] px-5 py-4 sm:px-6 sm:py-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="bn-heading text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                  {active.title[locale]}
+                </p>
                 {active.sourceUrl ? (
                   <a
                     href={active.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-gold hover:underline"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11.5px] font-semibold text-gold transition-colors hover:bg-gold hover:text-forest-ink"
                   >
                     <span>{active.sourceLabel?.[locale] ?? (bn ? "উৎস দেখুন" : "View source")}</span>
-                    <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                    <ExternalLink aria-hidden="true" className="h-3 w-3" />
                   </a>
                 ) : null}
               </div>
               {active.caption ? (
-                <p className="bn mt-1.5 text-[13px] leading-6 text-[#b9c2b4]">{active.caption[locale]}</p>
+                <p className="bn mt-2 text-[13.5px] leading-relaxed text-[#b9c2b4]">
+                  {active.caption[locale]}
+                </p>
               ) : null}
-              <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8fa389]">
+              <p className="mt-2.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8fa389]">
                 {formatDateShort(active.date, locale)}
               </p>
             </div>
