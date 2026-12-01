@@ -95,6 +95,24 @@ export const speeches: Speech[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "speech-foreign-employment-channel24-2026",
+    date: "2026-06-10",
+    subject: {
+      bn: "বৈদেশিক কর্মসংস্থান ও সংসদীয় বক্তব্য",
+      en: "Foreign employment and parliamentary address",
+    },
+    title: {
+      bn: "বিদেশে ১ কোটির বেশি কর্মসংস্থানের বিষয়ে সংসদে যা জানালেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর — চ্যানেল ২৪",
+      en: "State Minister Md. Nurul Haque Nur on Over 1 Crore Foreign Employment Opportunities — Channel 24",
+    },
+    location: { bn: "জাতীয় সংসদ, ঢাকা", en: "National Parliament, Dhaka" },
+    videoUrl: "https://www.youtube.com/watch?v=XPZ6q4dA_SE",
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=XPZ6q4dA_SE",
+    sourceLabel: { bn: "চ্যানেল ২৪", en: "Channel 24" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "speech-parliament-address-2026",
     date: "2026-07-14",
     subject: {

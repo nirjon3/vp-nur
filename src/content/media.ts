@@ -233,6 +233,25 @@ export const mediaItems: MediaItem[] = [
     updatedAt: "2026-12-01",
   },
   {
+    id: "video-speech-foreign-employment-channel24",
+    kind: "speech",
+    title: {
+      bn: "বিদেশে ১ কোটির বেশি কর্মসংস্থানের বিষয়ে সংসদে প্রতিমন্ত্রী মোঃ নুরুল হক নুর — চ্যানেল ২৪",
+      en: "State Minister Md. Nurul Haque Nur on Foreign Employment in Parliament — Channel 24",
+    },
+    youtubeId: "XPZ6q4dA_SE",
+    imageUrl: "/images/videos/speech-xpz6q4.jpg",
+    date: "2026-06-10",
+    caption: {
+      bn: "জাতীয় সংসদে বিদেশে ১ কোটির বেশি কর্মসংস্থান ও শ্রমবাজার সম্প্রসারণ নিয়ে মাননীয় প্রতিমন্ত্রীর বক্তব্য।",
+      en: "Parliamentary address on over 1 crore overseas jobs and global labor market expansion.",
+    },
+    verification: "verified",
+    sourceUrl: "https://www.youtube.com/watch?v=XPZ6q4dA_SE",
+    sourceLabel: { bn: "চ্যানেল ২৪", en: "Channel 24" },
+    updatedAt: "2026-12-01",
+  },
+  {
     id: "video-parliament-speech-debate",
     kind: "speech",
     title: {

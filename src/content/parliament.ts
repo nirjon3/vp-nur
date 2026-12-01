@@ -160,4 +160,30 @@ export const parliamentActivities: ParliamentActivity[] = [
     verification: "verified",
     updatedAt: "2026-12-01",
   },
+  {
+    slug: "speech-foreign-employment-channel24-2026",
+    date: "2026-06-10",
+    category: "speech",
+    title: {
+      bn: "বিদেশে ১ কোটির বেশি কর্মসংস্থানের বিষয়ে সংসদে যা জানালেন প্রতিমন্ত্রী মোঃ নুরুল হক নুর",
+      en: "State Minister Md. Nurul Haque Nur on Over 1 Crore Foreign Employment Opportunities — Channel 24",
+    },
+    excerpt: {
+      bn: "জাতীয় সংসদে বিদেশে ১ কোটির বেশি কর্মসংস্থান, শ্রমবাজার সম্প্রসারণ ও অভিবাসন ব্যবস্থাপনা নিয়ে প্রতিমন্ত্রী মোঃ নুরুল হক নুরের বক্তব্য।",
+      en: "Parliamentary address by State Minister Md. Nurul Haque Nur regarding over 1 crore overseas jobs, global labor market expansion, and migration governance.",
+    },
+    body: [
+      {
+        bn: "জাতীয় সংসদের অধিবেশনে প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়ের মাননীয় প্রতিমন্ত্রী মোঃ নুরুল হক নুর বিদেশে ১ কোটির বেশি বাংলাদেশি কর্মীর কর্মসংস্থান, নতুন শ্রমবাজার অনুসন্ধান ও নিরাপদ অভিবাসন বিষয়ে বিস্তারিত বক্তব্য তুলে ধরেন।",
+        en: "In the National Parliament session, State Minister Md. Nurul Haque Nur detailed the employment of over 10 million Bangladeshi workers abroad, exploring new global labor markets, and strengthening safe migration governance.",
+      },
+    ],
+    session: { bn: "ত্রয়োদশ জাতীয় সংসদ", en: "13th National Parliament" },
+    youtubeId: "XPZ6q4dA_SE",
+    videoUrl: "https://www.youtube.com/watch?v=XPZ6q4dA_SE",
+    sourceUrl: "https://www.youtube.com/watch?v=XPZ6q4dA_SE",
+    sourceLabel: { bn: "চ্যানেল ২৪", en: "Channel 24" },
+    verification: "verified",
+    updatedAt: "2026-12-01",
+  },
 ];
