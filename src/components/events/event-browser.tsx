@@ -10,13 +10,11 @@ import {
   CalendarDays,
   CheckCircle2,
   Tag,
-  X,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { formatDateShort } from "@/lib/format";
+import { PhotoLightboxModal } from "@/components/shared/photo-lightbox-modal";
 import type { PublicEvent } from "@/types/content";
 
 export function EventBrowser({
@@ -33,30 +31,6 @@ export function EventBrowser({
     event: PublicEvent;
     index: number;
   } | null>(null);
-
-  React.useEffect(() => {
-    if (!lightbox) return;
-    const total = lightbox.event.images?.length ?? 0;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightbox(null);
-      } else if (e.key === "ArrowLeft" && total > 1) {
-        setLightbox((prev) =>
-          prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
-        );
-      } else if (e.key === "ArrowRight" && total > 1) {
-        setLightbox((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % total } : null
-        );
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [lightbox]);
 
   const counts = React.useMemo(() => {
     return {
@@ -353,76 +327,20 @@ export function EventBrowser({
         </div>
       )}
 
-      {/* Event Photo Lightbox Modal (Natural photo proportions, zero black side bars) */}
-      {lightbox && lightbox.event.images?.[lightbox.index] ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.event.title[locale]}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
-          onClick={() => setLightbox(null)}
-        >
-          <div
-            className="relative flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setLightbox(null)}
-              aria-label={bn ? "বন্ধ করুন" : "Close"}
-              className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            {lightbox.event.images.length > 1 ? (
-              <>
-                <span className="fixed left-4 top-4 z-50 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 text-[12px] font-bold text-white shadow-lg backdrop-blur-md">
-                  {lightbox.index + 1} / {lightbox.event.images.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const total = lightbox.event.images?.length ?? 1;
-                    setLightbox((prev) =>
-                      prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
-                    );
-                  }}
-                  aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-                  className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:left-6"
-                >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const total = lightbox.event.images?.length ?? 1;
-                    setLightbox((prev) =>
-                      prev ? { ...prev, index: (prev.index + 1) % total } : null
-                    );
-                  }}
-                  aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-                  className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:right-6"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </>
-            ) : null}
-
-            <Image
-              src={lightbox.event.images[lightbox.index]}
-              alt={`${lightbox.event.title[locale]} — ${lightbox.index + 1}`}
-              width={0}
-              height={0}
-              sizes="90vw"
-              unoptimized
-              style={{ width: "auto", height: "auto" }}
-              className="block max-h-[86vh] max-w-[90vw] rounded-2xl shadow-2xl"
-              priority
-            />
-          </div>
-        </div>
-      ) : null}
+      {/* Event Photo Lightbox Modal (Shared 3D natural-ratio slider, zero black side bars) */}
+      <PhotoLightboxModal
+        isOpen={Boolean(lightbox && lightbox.event.images?.length)}
+        photos={(lightbox?.event.images ?? []).map((src, idx) => ({
+          src,
+          alt: `${lightbox?.event.title[locale] ?? ""} — ${idx + 1}`,
+        }))}
+        initialIndex={lightbox?.index ?? 0}
+        onClose={() => setLightbox(null)}
+        closeLabel={bn ? "বন্ধ করুন" : "Close"}
+        prevLabel={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
+        nextLabel={bn ? "পরবর্তী ছবি" : "Next photo"}
+        ariaLabel={lightbox?.event.title[locale] ?? (bn ? "ইভেন্টের ছবি" : "Event photos")}
+      />
     </div>
   );
 }

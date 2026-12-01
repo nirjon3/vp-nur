@@ -2,19 +2,14 @@
 
 import * as React from "react";
 import Image from "next/image";
-import {
-  X,
-  Camera,
-  Play,
-  Pause,
-  ExternalLink,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { X, Camera, Play, ExternalLink } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDateShort } from "@/lib/format";
-import { getCircularOffset } from "@/lib/carousel";
+import {
+  PhotoLightboxModal,
+  type LightboxPhoto,
+} from "@/components/shared/photo-lightbox-modal";
 import type { MediaItem, MediaKind } from "@/types/content";
 
 const kinds: (MediaKind | "all")[] = ["all", "photo", "video", "interview", "speech", "event"];
@@ -111,88 +106,41 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
   const bn = locale === "bn";
   const [kind, setKind] = React.useState<MediaKind | "all">("all");
   const [active, setActive] = React.useState<MediaItem | null>(null);
-  const [activeImageIndex, setActiveImageIndex] = React.useState<number>(0);
-  const [isAutoSlideActive, setIsAutoSlideActive] = React.useState<boolean>(true);
-  const [feedbackIcon, setFeedbackIcon] = React.useState<"playing" | "paused" | null>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
 
   const filtered = items.filter((i) => kind === "all" || i.kind === kind);
 
-  const openItem = (item: MediaItem) => {
-    setActive(item);
-    setActiveImageIndex(0);
-    setIsAutoSlideActive(true);
-    setFeedbackIcon(null);
-  };
+  const lightboxPhotos = React.useMemo<LightboxPhoto[]>(() => {
+    if (!active || active.youtubeId) return [];
+    const list =
+      active.images && active.images.length > 0
+        ? active.images
+        : active.imageUrl
+        ? [active.imageUrl]
+        : [];
+    return list.map((src, idx) => ({
+      src,
+      alt: list.length > 1 ? `${active.title[locale]} — ${idx + 1}` : active.title[locale],
+    }));
+  }, [active, locale]);
 
-  const allActiveImages = React.useMemo(() => {
-    if (!active) return [];
-    if (active.images && active.images.length > 0) return active.images;
-    if (active.imageUrl) return [active.imageUrl];
-    return [];
-  }, [active]);
-
-  const handlePrevImage = React.useCallback(() => {
-    if (allActiveImages.length <= 1) return;
-    setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : allActiveImages.length - 1));
-  }, [allActiveImages.length]);
-
-  const handleNextImage = React.useCallback(() => {
-    if (allActiveImages.length <= 1) return;
-    setActiveImageIndex((prev) => (prev < allActiveImages.length - 1 ? prev + 1 : 0));
-  }, [allActiveImages.length]);
-
-  // Tap photo to toggle play / pause: "tab korle tamby and tab korle abr colbe"
-  const handleImageTap = React.useCallback(() => {
-    if (allActiveImages.length <= 1) return;
-    setIsAutoSlideActive((prev) => {
-      const next = !prev;
-      setFeedbackIcon(next ? "playing" : "paused");
-      return next;
-    });
-  }, [allActiveImages.length]);
-
-  // Hide feedback icon after 700ms
-  React.useEffect(() => {
-    if (!feedbackIcon) return;
-    const t = setTimeout(() => setFeedbackIcon(null), 700);
-    return () => clearTimeout(t);
-  }, [feedbackIcon]);
-
-  // 3-second automatic slide effect when multiple images are present
-  React.useEffect(() => {
-    if (!active || allActiveImages.length <= 1 || !isAutoSlideActive) return;
-
-    const timer = setInterval(() => {
-      setActiveImageIndex((prev) => (prev < allActiveImages.length - 1 ? prev + 1 : 0));
-    }, 3000); // 3 seconds interval as requested
-
-    return () => clearInterval(timer);
-  }, [active, allActiveImages.length, isAutoSlideActive]);
+  const isVideoOrEmptyModal = Boolean(
+    active && (active.youtubeId || lightboxPhotos.length === 0)
+  );
 
   React.useEffect(() => {
-    if (active) {
-      closeRef.current?.focus();
-      const onKey = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          setActive(null);
-        } else if (e.key === "ArrowLeft") {
-          handlePrevImage();
-        } else if (e.key === "ArrowRight") {
-          handleNextImage();
-        } else if (e.key === " ") {
-          e.preventDefault();
-          handleImageTap();
-        }
-      };
-      window.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
-      return () => {
-        window.removeEventListener("keydown", onKey);
-        document.body.style.overflow = "";
-      };
-    }
-  }, [active, handlePrevImage, handleNextImage, handleImageTap]);
+    if (!isVideoOrEmptyModal) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isVideoOrEmptyModal]);
 
   const kindLabel = (k: MediaKind | "all") => {
     if (k === "all") return bn ? "সব" : "All";
@@ -205,8 +153,6 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
     };
     return bn ? map[k][0] : map[k][1];
   };
-
-  const currentDisplayImage = allActiveImages[activeImageIndex] ?? active?.imageUrl;
 
   return (
     <div>
@@ -240,15 +186,26 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                 item={item}
                 locale={locale}
                 bn={bn}
-                onOpen={() => openItem(item)}
+                onOpen={() => setActive(item)}
               />
             </li>
           ))}
         </ul>
       )}
 
-      {/* Lightbox Modal: Video uses 16:9 player; Photos show pure natural-size photo / 3D slider with zero black side bars */}
-      {active ? (
+      {/* Photo & Album Lightbox Modal (Shared natural-size 3D slider) */}
+      <PhotoLightboxModal
+        isOpen={Boolean(active && !active.youtubeId && lightboxPhotos.length > 0)}
+        photos={lightboxPhotos}
+        onClose={() => setActive(null)}
+        closeLabel={dict.common.close}
+        prevLabel={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
+        nextLabel={bn ? "পরবর্তী ছবি" : "Next photo"}
+        ariaLabel={active?.title[locale] ?? (bn ? "ছবি" : "Photo")}
+      />
+
+      {/* Video Player / Empty Placeholder Modal */}
+      {isVideoOrEmptyModal && active ? (
         <div
           role="dialog"
           aria-modal="true"
@@ -297,149 +254,6 @@ export function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Lo
                   ) : null}
                 </div>
               </div>
-            </div>
-          ) : currentDisplayImage ? (
-            <div
-              className="relative flex w-full max-w-6xl items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Floating Close Button */}
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => setActive(null)}
-                aria-label={dict.common.close}
-                className="fixed right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-gold hover:bg-forest hover:text-gold"
-              >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-
-              {/* Floating Counter & Pause/Play Pill for Multi-Photo Albums */}
-              {allActiveImages.length > 1 ? (
-                <div className="fixed left-4 top-4 z-50 flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 shadow-lg backdrop-blur-md">
-                  <span className="text-[12px] font-bold tracking-wide text-white">
-                    {activeImageIndex + 1} / {allActiveImages.length}
-                  </span>
-                  <span className="h-3 w-px bg-white/25" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={handleImageTap}
-                    aria-label={isAutoSlideActive ? "Pause auto-slide" : "Play auto-slide"}
-                    className={`flex items-center justify-center transition-colors ${
-                      isAutoSlideActive ? "text-gold hover:text-white" : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    {isAutoSlideActive ? (
-                      <Pause className="h-3.5 w-3.5" />
-                    ) : (
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                    )}
-                  </button>
-                </div>
-              ) : null}
-
-              {/* Previous / Next Floating Controls */}
-              {allActiveImages.length > 1 ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={handlePrevImage}
-                    aria-label={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
-                    className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:left-6"
-                  >
-                    <ChevronLeft className="h-6 w-6" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNextImage}
-                    aria-label={bn ? "পরবর্তী ছবি" : "Next photo"}
-                    className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:bg-forest hover:text-gold sm:right-6"
-                  >
-                    <ChevronRight className="h-6 w-6" />
-                  </button>
-                </>
-              ) : null}
-
-              {/* 3D Natural-Size Photo Stage (Zero black side bars, photo only) */}
-              {allActiveImages.length === 1 ? (
-                <div className="relative flex items-center justify-center">
-                  <Image
-                    src={currentDisplayImage}
-                    alt={active.title[locale]}
-                    width={0}
-                    height={0}
-                    sizes="90vw"
-                    unoptimized
-                    style={{ width: "auto", height: "auto" }}
-                    className="block max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl"
-                    priority
-                  />
-                </div>
-              ) : (
-                <div className="relative flex h-[78vh] w-full items-center justify-center">
-                  {allActiveImages.map((imgUrl, idx) => {
-                    const offset = getCircularOffset(idx, activeImageIndex, allActiveImages.length);
-                    const isVisible = Math.abs(offset) <= 2;
-
-                    let transformClass = "translate-x-0 scale-50 opacity-0 pointer-events-none z-0";
-                    if (offset === 0) {
-                      transformClass = "translate-x-0 scale-100 opacity-100 z-30 shadow-2xl";
-                    } else if (offset === -1) {
-                      transformClass =
-                        "-translate-x-[28%] sm:-translate-x-[52%] scale-[0.82] opacity-90 z-20 shadow-xl brightness-75 hover:brightness-95";
-                    } else if (offset === 1) {
-                      transformClass =
-                        "translate-x-[28%] sm:translate-x-[52%] scale-[0.82] opacity-90 z-20 shadow-xl brightness-75 hover:brightness-95";
-                    } else if (offset === -2) {
-                      transformClass =
-                        "hidden md:block md:-translate-x-[92%] scale-[0.65] opacity-70 z-10 shadow-lg brightness-60 hover:brightness-85";
-                    } else if (offset === 2) {
-                      transformClass =
-                        "hidden md:block md:translate-x-[92%] scale-[0.65] opacity-70 z-10 shadow-lg brightness-60 hover:brightness-85";
-                    }
-
-                    return (
-                      <div
-                        key={imgUrl + idx}
-                        aria-hidden={!isVisible}
-                        onClick={() => {
-                          if (offset === 0) {
-                            handleImageTap();
-                          } else if (isVisible) {
-                            setActiveImageIndex(idx);
-                          }
-                        }}
-                        className={`absolute flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl transition-all duration-700 ease-out select-none ${transformClass}`}
-                      >
-                        <Image
-                          src={imgUrl}
-                          alt={`${active.title[locale]} — ${idx + 1}`}
-                          width={0}
-                          height={0}
-                          sizes="82vw"
-                          unoptimized
-                          style={{ width: "auto", height: "auto" }}
-                          className="block max-h-[76vh] max-w-[82vw] sm:max-w-[70vw] rounded-2xl"
-                          priority={offset === 0}
-                        />
-                      </div>
-                    );
-                  })}
-
-                  {/* Instant Tap Feedback Icon */}
-                  {feedbackIcon ? (
-                    <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center animate-out fade-out duration-700">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-black/70 text-gold shadow-xl backdrop-blur-md">
-                        {feedbackIcon === "paused" ? (
-                          <Pause className="h-7 w-7" />
-                        ) : (
-                          <Play className="ml-0.5 h-7 w-7 fill-current" />
-                        )}
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              )}
             </div>
           ) : (
             <div

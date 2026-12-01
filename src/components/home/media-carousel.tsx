@@ -3,16 +3,18 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import { getCircularOffset } from "@/lib/carousel";
+import {
+  PhotoLightboxModal,
+  type LightboxPhoto,
+} from "@/components/shared/photo-lightbox-modal";
 import type { MediaItem } from "@/types/content";
 
-interface PhotoSlide {
+interface PhotoSlide extends LightboxPhoto {
   key: string;
-  src: string;
-  alt: string;
 }
 
 export function MediaCarousel({
@@ -25,8 +27,8 @@ export function MediaCarousel({
   const bn = locale === "bn";
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
-  const [activeSlide, setActiveSlide] = React.useState<PhotoSlide | null>(null);
-  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const [lightboxIndex, setLightboxIndex] = React.useState<number | null>(null);
+  const touchStartX = React.useRef<number | null>(null);
 
   // Flatten all unique gallery photos cleanly so every album photo participates
   const slides = React.useMemo<PhotoSlide[]>(() => {
@@ -54,6 +56,7 @@ export function MediaCarousel({
   }, [items, locale]);
 
   const total = slides.length;
+  const isLightboxOpen = lightboxIndex !== null;
 
   const handlePrev = React.useCallback(() => {
     if (total <= 1) return;
@@ -67,32 +70,18 @@ export function MediaCarousel({
 
   // Automatic sequential slide every 3s
   React.useEffect(() => {
-    if (total <= 1 || isPaused || activeSlide) return;
+    if (total <= 1 || isPaused || isLightboxOpen) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
     }, 3000);
     return () => clearInterval(timer);
-  }, [total, isPaused, activeSlide]);
-
-  React.useEffect(() => {
-    if (!activeSlide) return;
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveSlide(null);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [activeSlide]);
+  }, [total, isPaused, isLightboxOpen]);
 
   if (total === 0) return null;
 
   return (
     <div className="relative overflow-hidden py-4 sm:py-6">
-      {/* Centered Heading Matching Reference */}
+      {/* Centered Heading */}
       <div className="mx-auto max-w-[1280px] px-4 text-center sm:px-6 lg:px-10">
         <h2 className="bn-heading text-2xl font-bold text-forest sm:text-3xl lg:text-[34px]">
           {bn ? "ফটো গ্যালারি" : "Photo Gallery"}
@@ -104,11 +93,22 @@ export function MediaCarousel({
         </div>
       </div>
 
-      {/* 3D Layered Natural-Aspect Photo Carousel (Zero black side bars, zero text overlay) */}
+      {/* 3D Layered Natural-Aspect Photo Carousel */}
       <div
         className="relative mx-auto mt-8 flex h-[320px] max-w-6xl items-center justify-center sm:h-[400px] lg:h-[440px]"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null || total <= 1) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+          const deltaX = endX - touchStartX.current;
+          touchStartX.current = null;
+          if (deltaX > 40) handlePrev();
+          else if (deltaX < -40) handleNext();
+        }}
       >
         {total > 1 ? (
           <button
@@ -160,7 +160,7 @@ export function MediaCarousel({
                 aria-hidden={!isVisible}
                 onClick={() => {
                   if (offset === 0) {
-                    setActiveSlide(slide);
+                    setLightboxIndex(index);
                   } else if (isVisible) {
                     setCurrentIndex(index);
                   }
@@ -194,38 +194,17 @@ export function MediaCarousel({
         </Link>
       </div>
 
-      {/* Natural-Size Photo Lightbox (Zero black side bars, photo only) */}
-      {activeSlide ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeSlide.alt}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          onClick={() => setActiveSlide(null)}
-        >
-          <div className="relative flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setActiveSlide(null)}
-              aria-label={bn ? "বন্ধ করুন" : "Close"}
-              className="absolute -right-2 -top-2 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/80 text-white shadow-lg transition-all hover:border-gold hover:bg-forest hover:text-gold sm:right-3 sm:top-3"
-            >
-              <X aria-hidden="true" className="h-4.5 w-4.5" />
-            </button>
-            <Image
-              src={activeSlide.src}
-              alt={activeSlide.alt}
-              width={0}
-              height={0}
-              sizes="90vw"
-              unoptimized
-              style={{ width: "auto", height: "auto" }}
-              className="block max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl"
-            />
-          </div>
-        </div>
-      ) : null}
+      {/* Full Multi-Photo 3D Lightbox System (Auto-slide, Prev/Next, Swipe, Natural Size) */}
+      <PhotoLightboxModal
+        isOpen={isLightboxOpen}
+        photos={slides}
+        initialIndex={lightboxIndex ?? 0}
+        onClose={() => setLightboxIndex(null)}
+        closeLabel={bn ? "বন্ধ করুন" : "Close"}
+        prevLabel={bn ? "পূর্ববর্তী ছবি" : "Previous photo"}
+        nextLabel={bn ? "পরবর্তী ছবি" : "Next photo"}
+        ariaLabel={slides[lightboxIndex ?? 0]?.alt ?? (bn ? "ফটো গ্যালারি" : "Photo Gallery")}
+      />
     </div>
   );
 }
