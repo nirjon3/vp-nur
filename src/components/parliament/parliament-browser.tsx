@@ -96,14 +96,16 @@ export function ParliamentBrowser({
     setPage(1);
   }
 
-  const categories: (ParliamentCategory | "all")[] = [
-    "all",
-    "speech",
-    "bill",
-    "question",
-    "committee",
-    "responsibility",
-  ];
+  const categories = React.useMemo<(ParliamentCategory | "all")[]>(() => {
+    const ordered: ParliamentCategory[] = [
+      "speech",
+      "question",
+      "bill",
+      "committee",
+      "responsibility",
+    ];
+    return ["all", ...ordered.filter((c) => (counts[c] || 0) > 0)];
+  }, [counts]);
 
   return (
     <div>
